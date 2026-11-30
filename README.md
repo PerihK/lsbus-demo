@@ -1,12 +1,9 @@
-# LSBUS — design concepts
+# LS Service — демонстрационная витрина концепций
 
-Static prototypes for discussion. Forms are demonstrational and do not send requests.
+Публикация демонстрационных вариантов сайта для ООО «ЛС‑Сервис» (Санкт-Петербург).
 
-- `/pokaz/` — concept selection
-- `/pokaz/lsbus/` — blue/coral LSBUS concept
-- `/pokaz/belyi/` — white cinematic concept
-- `/pokaz/redakcionny/` — editorial concept
-- `/pokaz/cinema/` — Petersburg from the front row
-- `/pokaz/astra/` — Lines of Petersburg
-
-Photos and business materials: lsbus.spb.ru. Design prototypes: KIRIW. No CMS, live vehicle availability or payment integration is included.
+- Витрина выбора: `/pokaz/`
+- Концепция 01 (Тёмное ателье): `/ls-service/variant-3/`
+- Концепция 02 (Инженерный флагман): `/ls-service/`
+- Концепция 03 (Редакционный): `/ls-service/variant-1/`
+- Концепция 04 (Мастерская): `/ls-service/variant-2/`
