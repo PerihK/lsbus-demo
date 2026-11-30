@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0C0C0C">
+  <title>LS Service — Инженерный сервис коммерческого и представительского транспорта · Санкт-Петербург</title>
+  <meta name="description" content="ООО «ЛС‑Сервис» в Санкт-Петербурге. Регламентное техническое обслуживание, компьютерная диагностика, агрегатный ремонт и сопровождение корпоративных автопарков.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.curtain{display:none!important}.line-reveal>span,.reveal,.scrub-word{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Architectural Entrance Curtain -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__inner">
+      <div class="curtain__meta">
+        <span>LS SERVICE // SPB</span>
+        <span id="curtain-counter">00</span>
+      </div>
+      <div class="curtain__brand">
+        <img src="assets/logo-light.png" alt="" width="500" height="230">
+      </div>
+      <div class="curtain__bar">
+        <div class="curtain__progress" id="curtain-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Grain & Custom Pointer Ring -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Floating Architectural Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#top" class="brand-mark" aria-label="LS Service — на главную">
+          <img src="assets/logo-light.png" alt="LS Service" width="500" height="230">
+        </a>
+        <div class="header-telemetry" aria-hidden="true">
+          <span class="telemetry-dot"></span>
+          <span>СПБ · <time id="spb-clock">--:--</time></span>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#disciplines">Дисциплины</a>
+        <a href="#configurator">Подбор визита</a>
+        <a href="#facility">Пространство</a>
+        <a href="#protocol">Регламент</a>
+        <a href="#fleet">Паркам</a>
+        <a href="#location">Локация</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-commission" type="button" data-open-booking>
+          <span class="btn-commission__dot" aria-hidden="true"></span>
+          <span>Записать транспорт</span>
+        </button>
+        <button class="btn-menu" type="button" id="menu-toggle" aria-expanded="false" aria-controls="fullscreen-menu">
+          <span class="btn-menu__label">Меню</span>
+          <span class="btn-menu__lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Clip-Path Architectural Menu -->
+  <div class="fs-menu" id="fullscreen-menu" role="dialog" aria-modal="true" aria-label="Навигация по сайту" aria-hidden="true">
+    <div class="fs-menu__backdrop"></div>
+    <div class="fs-menu__shell">
+      <div class="fs-menu__top">
+        <span class="mono-label">LS SERVICE // НАВИГАЦИЯ</span>
+        <button class="fs-menu__close" type="button" id="menu-close" aria-label="Закрыть меню">
+          <span>Закрыть</span>
+          <span class="mono-label">[ESC]</span>
+        </button>
+      </div>
+
+      <div class="fs-menu__grid">
+        <nav class="fs-menu__links" aria-label="Разделы сайта">
+          <a href="#top" class="fs-menu__link" data-menu-image="assets/hero-atelier.jpg" data-menu-caption="00 // СТУДИЯ ОБСЛУЖИВАНИЯ">
+            <span class="fs-menu__idx">01</span>
+            <span class="fs-menu__title">Главная</span>
+          </a>
+          <a href="#disciplines" class="fs-menu__link" data-menu-image="assets/discipline-maintenance.jpg" data-menu-caption="01 // РЕГЛАМЕНТНЫЕ ДИСЦИПЛИНЫ">
+            <span class="fs-menu__idx">02</span>
+            <span class="fs-menu__title">Дисциплины сервиса</span>
+          </a>
+          <a href="#configurator" class="fs-menu__link" data-menu-image="assets/discipline-diagnostics.jpg" data-menu-caption="02 // КОНФИГУРАТОР ВИЗИТА">
+            <span class="fs-menu__idx">03</span>
+            <span class="fs-menu__title">Конфигуратор визита</span>
+          </a>
+          <a href="#facility" class="fs-menu__link" data-menu-image="assets/facility-bay.jpg" data-menu-caption="03 // ИНФРАСТРУКТУРА БОКСОВ">
+            <span class="fs-menu__idx">04</span>
+            <span class="fs-menu__title">Пространство и регламент</span>
+          </a>
+          <a href="#fleet" class="fs-menu__link" data-menu-image="assets/discipline-repair.jpg" data-menu-caption="04 // КОРПОРАТИВНЫЕ АВТОПАРКИ">
+            <span class="fs-menu__idx">05</span>
+            <span class="fs-menu__title">Для автопарков (B2B)</span>
+          </a>
+          <a href="#location" class="fs-menu__link" data-menu-image="assets/facility-bay.jpg" data-menu-caption="05 // ЛЕНИНГРАДСКОЕ ШОССЕ, 99">
+            <span class="fs-menu__idx">06</span>
+            <span class="fs-menu__title">Локация и контакты</span>
+          </a>
+        </nav>
+
+        <div class="fs-menu__preview">
+          <div class="fs-menu__media">
+            <img id="menu-preview-img" src="assets/hero-atelier.jpg" alt="LS Service бокс обслуживания">
+            <div class="fs-menu__media-meta">
+              <span id="menu-preview-caption" class="mono-label">00 // СТУДИЯ ОБСЛУЖИВАНИЯ</span>
+              <span class="mono-label">59°56′N 30°18′E</span>
+            </div>
+          </div>
+          <div class="fs-menu__footer-info">
+            <div>
+              <span class="mono-label">ЛОКАЦИЯ</span>
+              <p>Ленинградское шоссе, 99<br>Санкт-Петербург</p>
+            </div>
+            <div>
+              <span class="mono-label">ЮРИДИЧЕСКОЕ ЛИЦО</span>
+              <p>ООО «ЛС‑Сервис»<br>ИНН 7838131325</p>
+            </div>
+            <div>
+              <button class="btn-solid btn-solid--full" type="button" data-open-booking>Оформить запись →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- SECTION 01: CINEMATIC EDITORIAL HERO -->
+    <section class="hero" id="top" data-spotlight>
+      <div class="hero__media" aria-hidden="true">
+        <img
+          class="hero__img"
+          src="assets/hero-atelier.jpg"
+          alt="Обслуживание коммерческого и пассажирского транспорта в тёмном боксе LS Service"
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+        >
+        <div class="hero__vignette"></div>
+        <div class="hero__spotlight"></div>
+      </div>
+
+      <div class="container hero__content">
+        <div class="hero__topbar">
+          <span class="mono-label mono-label--accent">LS SERVICE // САНКТ-ПЕТЕРБУРГ</span>
+          <span class="mono-label">ИНЖЕНЕРНЫЙ ЦЕНТР ОБСЛУЖИВАНИЯ ТРАНСПОРТА</span>
+          <span class="mono-label hero__coords">59.9311° N · 30.3609° E</span>
+        </div>
+
+        <div class="hero__headline-wrap">
+          <h1 class="hero__title">
+            <span class="line-reveal"><span>ТЕХНИЧЕСКАЯ</span></span>
+            <span class="line-reveal"><span>ТОЧНОСТЬ.</span></span>
+            <span class="line-reveal line-reveal--muted"><span>БЕЗ ПРОСТОЯ.</span></span>
+          </h1>
+        </div>
+
+        <div class="hero__rail">
+          <div class="hero__rail-cell hero__thesis">
+            <p>
+              Регламентное обслуживание, инструментальная диагностика и агрегатный ремонт
+              туристических автобусов, коммерческих микроавтобусов и представительских вэнов.
+            </p>
+          </div>
+
+          <div class="hero__rail-cell hero__tags">
+            <span class="mono-label">СПЕЦИАЛИЗАЦИЯ</span>
+            <ul>
+              <li>#LS-01 · Регламентное ТО</li>
+              <li>#LS-02 · Диагностика систем</li>
+              <li>#LS-03 · Агрегатный ремонт</li>
+              <li>#LS-04 · Автопарки B2B</li>
+            </ul>
+          </div>
+
+          <div class="hero__rail-cell hero__cta-group">
+            <button class="btn-solid" type="button" data-open-booking>
+              <span>Записать транспорт</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <a href="#disciplines" class="btn-ghost">
+              <span>Изучить дисциплины</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SCROLL-SCRUBBED EDITORIAL MANIFESTO -->
+    <section class="manifesto section-pad" id="manifesto" aria-labelledby="manifesto-label">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-label mono-label--accent" id="manifesto-label">01 // ПОДХОД LS SERVICE</span>
+          <span class="mono-label">СТАНДАРТ СОХРАННОСТИ РЕСУРСА</span>
+        </div>
+
+        <div class="manifesto__stage">
+          <p class="manifesto__text" id="scrub-manifesto">
+            Транспорт, который работает на линии, не прощает случайных решений.
+            Мы выстроили инженерный сервис, где каждый узел проверяется по регламенту,
+            каждый этап согласуется до начала работ, а техника возвращается в график точно в срок.
+          </p>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <article class="pillar">
+            <span class="mono-label">01 / РЕГЛАМЕНТ</span>
+            <h3>Заводская дисциплина</h3>
+            <p>Работы выполняются по техническим картам и пробегу без навязанных операций и скрытых позиций.</p>
+          </article>
+          <article class="pillar">
+            <span class="mono-label">02 / ИСТОРИЯ</span>
+            <h3>Карта каждой машины</h3>
+            <p>Фиксируем пробег, выполненные операции, рекомендации и плановые окна для следующего визита.</p>
+          </article>
+          <article class="pillar">
+            <span class="mono-label">03 / ПРОЗРАЧНОСТЬ</span>
+            <h3>Согласование до ключа</h3>
+            <p>Перечень работ, состав деталей и сроки утверждаются с владельцем или механиком парка до старта.</p>
+          </article>
+          <article class="pillar">
+            <span class="mono-label">04 / ГРАФИК</span>
+            <h3>Минимальный простой</h3>
+            <p>Планируем постановку в бокс под рейсовое расписание, чтобы коммерческая техника не теряла смены.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: INTERACTIVE SPLIT SHOWROOM — 4 CORE DISCIPLINES -->
+    <section class="disciplines section-pad" id="disciplines" aria-labelledby="disciplines-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-label mono-label--accent">02 // ДИСЦИПЛИНЫ</span>
+          <span class="mono-label">ЧЕТЫРЕ НАПРАВЛЕНИЯ РАБОТЫ</span>
+        </div>
+
+        <div class="disciplines__intro reveal">
+          <h2 class="display-h2" id="disciplines-heading">
+            Полный цикл технического<br>сопровождения в одном пространстве.
+          </h2>
+          <p class="lead-copy">
+            От плановой профилактики до сложной диагностики и корпоративного ведения автопарков.
+            Выберите направление, чтобы увидеть состав работ и регламент подготовки.
+          </p>
+        </div>
+
+        <div class="disciplines__layout">
+          <!-- Left Sticky Visual Stage -->
+          <div class="disciplines__stage">
+            <div class="stage-frame" data-spotlight>
+              <div class="stage-frame__top">
+                <span class="mono-label" id="stage-code">CODE // #LS-01</span>
+                <span class="mono-label stage-frame__status">
+                  <span class="telemetry-dot"></span>
+                  <span id="stage-tag">РЕГЛАМЕНТНОЕ ТО</span>
+                </span>
+              </div>
+
+              <div class="stage-frame__media">
+                <img
+                  src="assets/discipline-maintenance.jpg"
+                  alt="Регламентное техническое обслуживание"
+                  class="stage-img is-active"
+                  data-stage-img="to"
+                  width="1200"
+                  height="900"
+                >
+                <img
+                  src="assets/discipline-diagnostics.jpg"
+                  alt="Компьютерная диагностика систем транспорта"
+                  class="stage-img"
+                  data-stage-img="diagnostics"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                >
+                <img
+                  src="assets/discipline-repair.jpg"
+                  alt="Агрегатный и слесарный ремонт узлов"
+                  class="stage-img"
+                  data-stage-img="repair"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                >
+                <img
+                  src="assets/facility-bay.jpg"
+                  alt="Сопровождение корпоративных автопарков в боксах LS Service"
+                  class="stage-img"
+                  data-stage-img="fleet"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="stage-frame__bottom">
+                <span class="mono-label" id="stage-scope">ОХВАТ: АВТОБУСЫ · МИКРОАВТОБУСЫ · БИЗНЕС-ВЭНЫ</span>
+                <span class="mono-label">LS SERVICE // СПб</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Discipline Accordion / List -->
+          <div class="disciplines__list" role="tablist" aria-label="Дисциплины обслуживания">
+            <article class="discipline-item is-active" data-discipline="to" data-code="#LS-01" data-tag="РЕГЛАМЕНТНОЕ ТО" data-scope="ОХВАТ: ПЛАНОВОЕ ТО ПО ПРОБЕГУ И СЕЗОНУ">
+              <button class="discipline-item__trigger" type="button" aria-expanded="true">
+                <span class="discipline-item__idx">01</span>
+                <span class="discipline-item__name">
+                  <strong>Регламентное ТО</strong>
+                  <span>Плановое обслуживание и предрейсовый контроль</span>
+                </span>
+                <span class="discipline-item__code mono-label">#LS-01</span>
+              </button>
+              <div class="discipline-item__panel">
+                <div class="discipline-item__panel-inner">
+                  <p>
+                    Комплексное техническое обслуживание по пробегу и календарю эксплуатации.
+                    Работаем с учётом реальной нагрузки маршрутной и туристической техники.
+                  </p>
+                  <ul class="spec-list">
+                    <li>Замена моторных, трансмиссионных масел и технических жидкостей</li>
+                    <li>Замена фильтрующих элементов и инспекция герметичности систем</li>
+                    <li>Проверка тормозной системы, подвески, рулевого управления и оптики</li>
+                    <li>Подготовка к зимнему и летнему сезонам, ведение сервисной истории</li>
+                  </ul>
+                  <div class="discipline-item__actions">
+                    <button class="btn-inline" type="button" data-open-booking data-prefill-service="Регламентное ТО (#LS-01)">
+                      Записать на ТО →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="discipline-item" data-discipline="diagnostics" data-code="#LS-02" data-tag="ДИАГНОСТИКА СИСТЕМ" data-scope="ОХВАТ: ЭБУ · ЭЛЕКТРИКА · ПНЕВМАТИКА · ТОПЛИВО">
+              <button class="discipline-item__trigger" type="button" aria-expanded="false">
+                <span class="discipline-item__idx">02</span>
+                <span class="discipline-item__name">
+                  <strong>Диагностика и электроника</strong>
+                  <span>Инструментальный поиск причин и скрытых сбоев</span>
+                </span>
+                <span class="discipline-item__code mono-label">#LS-02</span>
+              </button>
+              <div class="discipline-item__panel">
+                <div class="discipline-item__panel-inner">
+                  <p>
+                    Точная локализация неисправностей при появлении ошибок на приборной панели,
+                    вибраций, посторонних шумов или нестабильной работы агрегатов под нагрузкой.
+                  </p>
+                  <ul class="spec-list">
+                    <li>Компьютерное сканирование электронных блоков и чтение логов</li>
+                    <li>Диагностика электрооборудования, жгутов, датчиков и CAN-шины</li>
+                    <li>Проверка топливной аппаратуры, наддува и пневматических контуров</li>
+                    <li>Формирование понятного заключения с приоритетами ремонта</li>
+                  </ul>
+                  <div class="discipline-item__actions">
+                    <button class="btn-inline" type="button" data-open-booking data-prefill-service="Диагностика и электроника (#LS-02)">
+                      Записать на диагностику →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="discipline-item" data-discipline="repair" data-code="#LS-03" data-tag="АГРЕГАТНЫЙ РЕМОНТ" data-scope="ОХВАТ: ДВС · КПП · ХОДОВАЯ · ТОРМОЗА · КЛИМАТ">
+              <button class="discipline-item__trigger" type="button" aria-expanded="false">
+                <span class="discipline-item__idx">03</span>
+                <span class="discipline-item__name">
+                  <strong>Агрегатный и слесарный ремонт</strong>
+                  <span>Восстановление ресурса ключевых узлов</span>
+                </span>
+                <span class="discipline-item__code mono-label">#LS-03</span>
+              </button>
+              <div class="discipline-item__panel">
+                <div class="discipline-item__panel-inner">
+                  <p>
+                    Плановый и восстановительный ремонт по результатам нашей диагностики
+                    или готового заключения. Фиксируем объём работ и доступность комплектующих до старта.
+                  </p>
+                  <ul class="spec-list">
+                    <li>Ремонт и обслуживание дизельных двигателей, систем охлаждения и выпуска</li>
+                    <li>Трансмиссия, сцепление, карданные валы и ведущие мосты</li>
+                    <li>Ходовая часть, пневмоподвеска, тормозные механизмы и рулевое</li>
+                    <li>Климатические установки салона и автономные предпусковые подогреватели</li>
+                  </ul>
+                  <div class="discipline-item__actions">
+                    <button class="btn-inline" type="button" data-open-booking data-prefill-service="Агрегатный и слесарный ремонт (#LS-03)">
+                      Согласовать ремонт →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="discipline-item" data-discipline="fleet" data-code="#LS-04" data-tag="АВТОПАРКИ B2B" data-scope="ОХВАТ: ДОГОВОР · БЕЗНАЛ · ВЫДЕЛЕННЫЕ ОКНА">
+              <button class="discipline-item__trigger" type="button" aria-expanded="false">
+                <span class="discipline-item__idx">04</span>
+                <span class="discipline-item__name">
+                  <strong>Сопровождение автопарков</strong>
+                  <span>Выделенные слоты и договорная работа для B2B</span>
+                </span>
+                <span class="discipline-item__code mono-label">#LS-04</span>
+              </button>
+              <div class="discipline-item__panel">
+                <div class="discipline-item__panel-inner">
+                  <p>
+                    Системное техническое ведение парков пассажирских перевозок, трансферных компаний
+                    и корпоративных подразделений. Знаем специфику работы машин на регулярной линии.
+                  </p>
+                  <ul class="spec-list">
+                    <li>Приоритетная постановка в бокс в согласованные межрейсовые окна</li>
+                    <li>Сводный календарь ТО и прогнозирование плановых замен по парку</li>
+                    <li>Полный пакет закрывающих документов и работа по договору с юрлицами</li>
+                    <li>Персональный координатор по статусу каждой единицы техники</li>
+                  </ul>
+                  <div class="discipline-item__actions">
+                    <button class="btn-inline" type="button" data-open-booking data-prefill-service="Сопровождение автопарков B2B (#LS-04)">
+                      Обсудить договор на парк →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: INTERACTIVE 3-STEP VISIT CONFIGURATOR -->
+    <section class="configurator section-pad" id="configurator" aria-labelledby="configurator-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-label mono-label--accent">03 // КОНФИГУРАТОР ВИЗИТА</span>
+          <span class="mono-label">ПОДГОТОВКА СПЕЦИФИКАЦИИ ДО ПРИЕЗДА</span>
+        </div>
+
+        <div class="configurator__header reveal">
+          <h2 class="display-h2" id="configurator-heading">
+            Соберите параметры визита<br>за 20 секунд.
+          </h2>
+          <p class="lead-copy">
+            Укажите класс техники, задачу и режим графика — система соберёт протокол приёмки
+            и перенесёт готовую спецификацию прямо в заявку.
+          </p>
+        </div>
+
+        <div class="configurator__grid reveal">
+          <div class="configurator__controls">
+            <!-- Step 1 -->
+            <div class="cfg-step">
+              <div class="cfg-step__head">
+                <span class="mono-label">ШАГ 01</span>
+                <h3>Класс техники</h3>
+              </div>
+              <div class="cfg-options" data-cfg-group="vehicle">
+                <button class="cfg-pill is-selected" type="button" data-value="coach">
+                  <span class="cfg-pill__code">V-01</span>
+                  <span class="cfg-pill__label">Туристический автобус</span>
+                </button>
+                <button class="cfg-pill" type="button" data-value="sprinter">
+                  <span class="cfg-pill__code">V-02</span>
+                  <span class="cfg-pill__label">Микроавтобус / Коммерческий</span>
+                </button>
+                <button class="cfg-pill" type="button" data-value="executive">
+                  <span class="cfg-pill__code">V-03</span>
+                  <span class="cfg-pill__label">Бизнес-вэн / Представительский</span>
+                </button>
+                <button class="cfg-pill" type="button" data-value="fleet">
+                  <span class="cfg-pill__code">V-04</span>
+                  <span class="cfg-pill__label">Корпоративный парк (3+ ед.)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="cfg-step">
+              <div class="cfg-step__head">
+                <span class="mono-label">ШАГ 02</span>
+                <h3>Задача обращения</h3>
+              </div>
+              <div class="cfg-options" data-cfg-group="task">
+                <button class="cfg-pill is-selected" type="button" data-value="to">
+                  <span class="cfg-pill__code">#LS-01</span>
+                  <span class="cfg-pill__label">Плановое ТО</span>
+                </button>
+                <button class="cfg-pill" type="button" data-value="diagnostics">
+                  <span class="cfg-pill__code">#LS-02</span>
+                  <span class="cfg-pill__label">Диагностика / Симптомы</span>
+                </button>
+                <button class="cfg-pill" type="button" data-value="repair">
+                  <span class="cfg-pill__code">#LS-03</span>
+                  <span class="cfg-pill__label">Ремонт узла / Агрегата</span>
+                </button>
+                <button class="cfg-pill" type="button" data-value="contract">
+                  <span class="cfg-pill__code">#LS-04</span>
+                  <span class="cfg-pill__label">Договор на обслуживание</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="cfg-step">
+              <div class="cfg-step__head">
+                <span class="mono-label">ШАГ 03</span>
+                <h3>Приоритет и график</h3>
+              </div>
+              <div class="cfg-options cfg-options--three" data-cfg-group="urgency">
+                <button class="cfg-pill is-selected" type="button" data-value="planned">
+                  <span class="cfg-pill__code">P-01</span>
+                  <span class="cfg-pill__label">Планово в график</span>
+                </button>
+                <button class="cfg-pill" type="button" data-value="soon">
+                  <span class="cfg-pill__code">P-02</span>
+                  <span class="cfg-pill__label">Ближайшее окно</span>
+                </button>
+                <button class="cfg-pill" type="button" data-value="downtime">
+                  <span class="cfg-pill__code">P-03</span>
+                  <span class="cfg-pill__label">Срочно · снята с линии</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Technical Dossier -->
+          <aside class="dossier" aria-live="polite" data-spotlight>
+            <div class="dossier__top">
+              <span class="mono-label mono-label--accent">ТЕХНИЧЕСКОЕ ДОСЬЕ</span>
+              <span class="mono-label" id="dossier-id">SPEC // V-01 · LS-01</span>
+            </div>
+
+            <div class="dossier__body">
+              <h3 id="dossier-title">Регламентное ТО · Туристический автобус</h3>
+              <p class="dossier__summary" id="dossier-summary">
+                Выделяем полноразмерный пост под габаритную технику и согласуем окно постановки с учётом рейсового расписания.
+              </p>
+
+              <div class="dossier__meta-grid">
+                <div>
+                  <span class="mono-label">ПОСТ / БОКС</span>
+                  <strong id="dossier-bay">Крупногабаритный пост</strong>
+                </div>
+                <div>
+                  <span class="mono-label">РЕЖИМ ПРИЁМКИ</span>
+                  <strong id="dossier-mode">Плановый слот</strong>
+                </div>
+              </div>
+
+              <div class="dossier__checklist">
+                <span class="mono-label">ЧТО ПОДГОТОВИТЬ К ВИЗИТУ</span>
+                <ul id="dossier-prep">
+                  <li>Текущий пробег и дату последнего ТО</li>
+                  <li>VIN / модель и перечень плановых замечаний водителя</li>
+                  <li>Желаемое окно снятия машины с линии</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="dossier__foot">
+              <button class="btn-solid btn-solid--full" type="button" id="dossier-apply-btn">
+                <span>Передать спецификацию в запись</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: ARCHITECTURAL FACILITY SHOWCASE -->
+    <section class="facility" id="facility" aria-labelledby="facility-heading">
+      <div class="facility__banner">
+        <div class="facility__media">
+          <img
+            src="assets/facility-bay.jpg"
+            alt="Архитектура сервисных боксов LS Service"
+            class="facility__img"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          >
+          <div class="facility__overlay"></div>
+        </div>
+        <div class="container facility__caption">
+          <span class="mono-label mono-label--accent">04 // ПРОСТРАНСТВО</span>
+          <h2 class="display-h2" id="facility-heading">
+            Инфраструктура, рассчитанная<br>на крупную и точную технику.
+          </h2>
+          <p>
+            Высокие въездные ворота, чистое освещение рабочей зоны, выделенные посты для автобусов
+            и коммерческого транспорта. Порядок в боксе — прямое отражение качества сборки.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: 4-STAGE SERVICE PROTOCOL -->
+    <section class="protocol section-pad" id="protocol" aria-labelledby="protocol-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-label mono-label--accent">05 // ПРОТОКОЛ ВИЗИТА</span>
+          <span class="mono-label">ОТ ВЪЕЗДА В БОКС ДО ВЫХОДА НА ЛИНИЮ</span>
+        </div>
+
+        <div class="protocol__head reveal">
+          <h2 class="display-h2" id="protocol-heading">Четыре шага без лишней суеты.</h2>
+        </div>
+
+        <ol class="protocol__grid reveal">
+          <li class="protocol__step">
+            <div class="protocol__step-top">
+              <span class="protocol__num">01</span>
+              <span class="mono-label">ПРИЁМКА</span>
+            </div>
+            <h3>Фиксация задачи и окна</h3>
+            <p>
+              Согласуем время заезда на Ленинградское шоссе, 99, принимаем машину,
+              фиксируем пробег, симптомы и жёсткий срок возврата на линию.
+            </p>
+          </li>
+
+          <li class="protocol__step">
+            <div class="protocol__step-top">
+              <span class="protocol__num">02</span>
+              <span class="mono-label">ДИАГНОСТИКА</span>
+            </div>
+            <h3>Инструментальная проверка</h3>
+            <p>
+              Проводим аппаратное сканирование и физическую ревизию узлов, отделяя
+              критичные дефекты от плановых рекомендаций на следующий интервал.
+            </p>
+          </li>
+
+          <li class="protocol__step">
+            <div class="protocol__step-top">
+              <span class="protocol__num">03</span>
+              <span class="mono-label">СОГЛАСОВАНИЕ</span>
+            </div>
+            <h3>Утверждение объёма и деталей</h3>
+            <p>
+              Направляем прозрачный перечень операций, согласуем наличие комплектующих
+              и точное время выполнения до начала основных работ.
+            </p>
+          </li>
+
+          <li class="protocol__step">
+            <div class="protocol__step-top">
+              <span class="protocol__num">04</span>
+              <span class="mono-label">ВЫДАЧА</span>
+            </div>
+            <h3>Контроль и передача</h3>
+            <p>
+              Проверяем узлы после сборки, вносим работы в карту автомобиля,
+              передаём документы и рекомендации по следующему обслуживанию.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 07: PLATFORMS & B2B FLEET BANNER -->
+    <section class="fleet section-pad" id="fleet" aria-labelledby="fleet-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-label mono-label--accent">06 // ПЛАТФОРМЫ И АВТОПАРКИ</span>
+          <span class="mono-label">КОММЕРЧЕСКИЙ И ПРЕДСТАВИТЕЛЬСКИЙ СЕГМЕНТ</span>
+        </div>
+
+        <div class="platforms-grid reveal" aria-label="Обслуживаемые классы и марки транспорта">
+          <div class="platform-cell">
+            <span class="mono-label">01</span>
+            <strong>YUTONG</strong>
+            <span>Туристические и междугородние автобусы</span>
+          </div>
+          <div class="platform-cell">
+            <span class="mono-label">02</span>
+            <strong>HIGER</strong>
+            <span>Пассажирские лайнеры и линейные машины</span>
+          </div>
+          <div class="platform-cell">
+            <span class="mono-label">03</span>
+            <strong>MERCEDES-BENZ SPRINTER</strong>
+            <span>Пассажирские и коммерческие модификации</span>
+          </div>
+          <div class="platform-cell">
+            <span class="mono-label">04</span>
+            <strong>MERCEDES-BENZ V-CLASS</strong>
+            <span>Представительские и трансферные минивэны</span>
+          </div>
+          <div class="platform-cell">
+            <span class="mono-label">05</span>
+            <strong>IVECO DAILY</strong>
+            <span>Малый и средний коммерческий транспорт</span>
+          </div>
+          <div class="platform-cell">
+            <span class="mono-label">06</span>
+            <strong>КОРПОРАТИВНЫЕ ПАРКИ</strong>
+            <span>Индивидуальные регламенты для перевозчиков</span>
+          </div>
+        </div>
+
+        <div class="b2b-card reveal" data-spotlight>
+          <div class="b2b-card__copy">
+            <span class="mono-label mono-label--accent">B2B // ДЛЯ ТРАНСПОРТНЫХ КОМПАНИЙ</span>
+            <h2 class="display-h2" id="fleet-heading">
+              Управляете парком от 3 машин?<br>Выстроим системное обслуживание.
+            </h2>
+            <p>
+              LS Service — профильное сервисное подразделение транспортной группы.
+              Мы изнутри знаем цену простоя автобуса в сезон, поэтому работаем по договору,
+              держим единую историю по каждому борту и планируем ТО заранее.
+            </p>
+          </div>
+          <div class="b2b-card__actions">
+            <ul class="b2b-metrics">
+              <li>
+                <span class="mono-label">РАСЧЁТ</span>
+                <strong>Договор и безнал</strong>
+              </li>
+              <li>
+                <span class="mono-label">КОНТРОЛЬ</span>
+                <strong>История по VIN</strong>
+              </li>
+              <li>
+                <span class="mono-label">ПРИОРИТЕТ</span>
+                <strong>Окна под рейсы</strong>
+              </li>
+            </ul>
+            <button class="btn-solid btn-solid--full" type="button" data-open-booking data-prefill-service="Сопровождение автопарков B2B (#LS-04)" data-prefill-vehicle="Корпоративный парк (3+ ед.)">
+              <span>Запросить условия для парка</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: LOCATION & COMMISSION CTA -->
+    <section class="location section-pad" id="location" aria-labelledby="location-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-label mono-label--accent">07 // ЛОКАЦИЯ И ПРИЁМКА</span>
+          <span class="mono-label">САНКТ-ПЕТЕРБУРГ</span>
+        </div>
+
+        <div class="location__grid reveal">
+          <div class="location__primary">
+            <span class="mono-label">АДРЕС СЕРВИСНОЙ ПЛОЩАДКИ</span>
+            <h2 class="location__address" id="location-heading">
+              Ленинградское<br>шоссе, 99
+            </h2>
+            <p class="location__note">
+              Точную схему заезда, ориентиры ворот и удобное окно приёмки подтверждаем при согласовании визита —
+              особенно для габаритных автобусов и корпоративных колонн.
+            </p>
+
+            <div class="location__legal">
+              <div>
+                <span class="mono-label">ОРГАНИЗАЦИЯ</span>
+                <p>ООО «ЛС‑Сервис»</p>
+              </div>
+              <div>
+                <span class="mono-label">ИНН / КПП</span>
+                <p>7838131325 / 783801001</p>
+              </div>
+              <div>
+                <span class="mono-label">ОГРН</span>
+                <p>1257800049891</p>
+              </div>
+              <div>
+                <span class="mono-label">ЮР. АДРЕС</span>
+                <p>Санкт-Петербург, наб. Обводного канала, д. 93А, лит. А, пом. 5-Н, пом. 377</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="location__cta-card" data-spotlight>
+            <span class="mono-label mono-label--accent">ЗАПИСЬ В БОКС</span>
+            <h3>Готовы поставить технику в график?</h3>
+            <p>
+              Оставьте параметры автомобиля или автопарка — согласуем удобное окно заезда,
+              подготовим пост и перечень первичных работ.
+            </p>
+            <div class="location__cta-stack">
+              <button class="btn-solid btn-solid--full" type="button" data-open-booking>
+                <span>Открыть форму записи</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <a href="#configurator" class="btn-ghost btn-ghost--full">
+                <span>Собрать спецификацию визита</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ARCHITECTURAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#top" class="brand-mark" aria-label="LS Service — наверх">
+            <img src="assets/logo-light.png" alt="LS Service" width="500" height="230" loading="lazy">
+          </a>
+          <p>
+            Инженерный центр технического обслуживания, диагностики и ремонта
+            коммерческого, пассажирского и представительского транспорта.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <span class="mono-label">НАВИГАЦИЯ</span>
+          <a href="#disciplines">Дисциплины</a>
+          <a href="#configurator">Конфигуратор визита</a>
+          <a href="#facility">Пространство</a>
+          <a href="#protocol">Протокол работы</a>
+          <a href="#fleet">Автопаркам B2B</a>
+        </div>
+
+        <div class="footer__col">
+          <span class="mono-label">ДИСЦИПЛИНЫ</span>
+          <button type="button" data-open-booking data-prefill-service="Регламентное ТО (#LS-01)">#LS-01 · Регламентное ТО</button>
+          <button type="button" data-open-booking data-prefill-service="Диагностика и электроника (#LS-02)">#LS-02 · Диагностика систем</button>
+          <button type="button" data-open-booking data-prefill-service="Агрегатный и слесарный ремонт (#LS-03)">#LS-03 · Агрегатный ремонт</button>
+          <button type="button" data-open-booking data-prefill-service="Сопровождение автопарков B2B (#LS-04)">#LS-04 · Автопарки B2B</button>
+        </div>
+
+        <div class="footer__col">
+          <span class="mono-label">ЛОКАЦИЯ</span>
+          <p>Ленинградское шоссе, 99<br>Санкт-Петербург</p>
+          <button class="footer__cta" type="button" data-open-booking>Запись в сервис →</button>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="mono-label">© ООО «ЛС‑СЕРВИС» · ИНН 7838131325</span>
+        <a href="#top" class="footer__top-link mono-label">↑ В НАЧАЛО СТРАНИЦЫ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER COMMISSION / BOOKING DRAWER -->
+  <div class="drawer" id="booking-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer__backdrop" data-close-booking></div>
+    <div class="drawer__panel">
+      <div class="drawer__head">
+        <div>
+          <span class="mono-label mono-label--accent">LS SERVICE // ЗАЯВКА НА ПРИЁМКУ</span>
+          <h2 id="drawer-title">Запись в сервис</h2>
+        </div>
+        <button class="drawer__close" type="button" data-close-booking aria-label="Закрыть форму записи">
+          <span class="mono-label">[ESC]</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <div class="drawer__body">
+        <form id="booking-form" class="booking-form" novalidate>
+          <div class="form-row form-row--toggle" role="radiogroup" aria-label="Формат обращения">
+            <label class="toggle-chip">
+              <input type="radio" name="clientType" value="Одна машина" checked>
+              <span>Одна машина</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="radio" name="clientType" value="Корпоративный автопарк">
+              <span>Автопарк (B2B)</span>
+            </label>
+          </div>
+
+          <div class="form-field">
+            <label for="bf-service" class="mono-label">НАПРАВЛЕНИЕ РАБОТ *</label>
+            <select id="bf-service" name="service" required>
+              <option value="">Выберите дисциплину</option>
+              <option value="Регламентное ТО (#LS-01)">Регламентное ТО (#LS-01)</option>
+              <option value="Диагностика и электроника (#LS-02)">Диагностика и электроника (#LS-02)</option>
+              <option value="Агрегатный и слесарный ремонт (#LS-03)">Агрегатный и слесарный ремонт (#LS-03)</option>
+              <option value="Сопровождение автопарков B2B (#LS-04)">Сопровождение автопарков B2B (#LS-04)</option>
+              <option value="Другой технический вопрос">Другой технический вопрос</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="bf-vehicle" class="mono-label">МАРКА, МОДЕЛЬ И ПРОБЕГ *</label>
+            <input id="bf-vehicle" name="vehicle" type="text" required maxlength="140" placeholder="Например: Yutong 6122 · 185 000 км или Sprinter 907">
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="bf-name" class="mono-label">КОНТАКТНОЕ ЛИЦО *</label>
+              <input id="bf-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Имя или фамилия">
+            </div>
+            <div class="form-field">
+              <label for="bf-phone" class="mono-label">ТЕЛЕФОН *</label>
+              <input id="bf-phone" name="phone" type="tel" autocomplete="tel" required maxlength="32" placeholder="+7 (999) 000-00-00">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="bf-details" class="mono-label">ОПИСАНИЕ ЗАДАЧИ И ЖЕЛАЕМОЕ ОКНО</label>
+            <textarea id="bf-details" name="details" rows="4" maxlength="1000" placeholder="Симптомы, коды ошибок, количество машин или даты, когда транспорт можно снять с линии"></textarea>
+          </div>
+
+          <p class="form-error" id="booking-error" role="alert" hidden></p>
+
+          <button class="btn-solid btn-solid--full" type="submit">
+            <span>Сформировать заявку на приёмку</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <p class="form-disclaimer">
+            Демонстрационная версия сайта: заявка фиксируется локально без отправки на внешний сервер и готова к подключению CRM / Telegram.
+          </p>
+        </form>
+
+        <div class="booking-success" id="booking-success" hidden>
+          <div class="booking-success__badge mono-label mono-label--accent">СПЕЦИФИКАЦИЯ СФОРМИРОВАНА</div>
+          <h3 id="success-code">ЗАЯВКА #LS-0000</h3>
+          <p>
+            Данные подготовлены для передачи мастеру-приёмщику. Ниже — итоговое резюме обращения:
+          </p>
+          <dl class="booking-summary" id="booking-summary"></dl>
+          <button class="btn-ghost btn-ghost--full" type="button" id="booking-reset">
+            Оформить ещё одну заявку
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
