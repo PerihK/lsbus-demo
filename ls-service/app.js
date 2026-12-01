@@ -7,156 +7,7 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. DATA MODELS — Coach Subsystems & R6 Engine Cutaway
-     ------------------------------------------------------------------------ */
-  const COACH_ZONES = {
-    engine: {
-      code: 'УЗЕЛ 01 / МОТОРНЫЙ ОТСЕК',
-      coords: 'L: 12 200 MM · REAR COMPARTMENT · ACTIVE: 01 ENGINE',
-      time: 'Диагностика: 60–90 мин',
-      title: 'Силовой агрегат и топливная система',
-      desc: 'Полный цикл работ по рядным дизельным двигателям заднего расположения — от поиска потери тяги и перегрева до переборки ГБЦ и капитального ремонта.',
-      tags: ['Weichai WP10 / WP12', 'Cummins ISL / ISG', 'Yuchai', 'Mercedes OM457', 'Bosch Common Rail'],
-      checks: [
-        'Компьютерная диагностика ECU, давление в рампе, балансировка форсунок',
-        'Опрессовка впуска, турбокомпрессора, интеркулера и системы охлаждения',
-        'Регулировка клапанов, ремонт ГБЦ, замена прокладок и теплообменников',
-        'Диагностика и обслуживание систем SCR / AdBlue и рециркуляции EGR'
-      ]
-    },
-    transmission: {
-      code: 'УЗЕЛ 02 / ТРАНСМИССИЯ И МОСТ',
-      coords: 'L: 12 200 MM · DRIVETRAIN AXIS · ACTIVE: 02 TRANSMISSION',
-      time: 'Диагностика: 60 мин',
-      title: 'КПП, сцепление и ведущий мост',
-      desc: 'Обслуживание и ремонт механических, роботизированных и автоматических коробок передач, узлов сцепления, карданных валов и редукторов заднего моста.',
-      tags: ['ZF EcoLife / AS-Tronic', 'Fast Gear', 'Voith DIWA', 'Allison', 'ПГУ и сцепление'],
-      checks: [
-        'Чтение ошибок блока КПП, проверка давления масла и калибровка сцепления',
-        'Замена диска, корзины, выжимного подшипника, маховика и ПГУ',
-        'Замена масла и фильтров АКПП/МКПП, устранение течей сальников',
-        'Дефектовка карданного вала, крестовин и главной пары редуктора'
-      ]
-    },
-    pneumatics: {
-      code: 'УЗЕЛ 03 / ПНЕВМАТИКА И ТОРМОЗА',
-      coords: 'L: 12 200 MM · 10.0 BAR AIR CIRCUIT · ACTIVE: 03 PNEUMATICS',
-      time: 'Диагностика: 45–60 мин',
-      title: 'Пневмосистема, EBS/ABS и тормоза',
-      desc: 'Поиск микроутечек воздуха, восстановление эффективности торможения и точная настройка систем управления уровнем пола ECAS.',
-      tags: ['WABCO EBS / ECAS', 'Knorr-Bremse', 'Осушитель воздуха', 'Суппорты', 'Ретардер Voith / Telma'],
-      checks: [
-        'Инструментальный поиск утечек по контурам, проверка компрессора и 4-контурного крана',
-        'Замена пневмобаллонов, датчиков уровня пола и калибровка подвески ECAS',
-        'Переборка тормозных суппортов, замена дисков, колодок и энергоаккумуляторов',
-        'Замена патрона осушителя и диагностика горного тормоза / ретардера'
-      ]
-    },
-    chassis: {
-      code: 'УЗЕЛ 04 / ХОДОВАЯ И РУЛЕВОЕ',
-      coords: 'L: 12 200 MM · FRONT AXLE & STEERING · ACTIVE: 04 CHASSIS',
-      time: 'Осмотр на яме: 45 мин',
-      title: 'Передняя подвеска и рулевое управление',
-      desc: 'Устранение стуков, вибраций, увода автобуса с траектории и преждевременного износа резины на передней оси.',
-      tags: ['Независимая подвеска ZF', 'Шкворни', 'ГУР', 'Амортизаторы', 'Сход-развал'],
-      checks: [
-        'Проверка люфтов шкворней, шаровых опор, рулевых тяг и наконечников',
-        'Оценка состояния ступичных подшипников, сайлентблоков и амортизаторов',
-        'Диагностика насоса ГУР, рулевого редуктора и герметичности шлангов',
-        'Контроль геометрии осей и регулировка углов установки колёс'
-      ]
-    },
-    climate: {
-      code: 'УЗЕЛ 05 / КЛИМАТ И CAN-ЭЛЕКТРИКА',
-      coords: 'L: 12 200 MM · HVAC & J1939 BUS · ACTIVE: 05 CLIMATE',
-      time: 'Диагностика: 60–90 мин',
-      title: 'Кондиционеры, Webasto и бортовая сеть',
-      desc: 'Надёжный климат в салоне в любой сезон и профессиональный поиск сложных электрических неисправностей по мультиплексной CAN-шине.',
-      tags: ['Webasto / Eberspächer', 'Valeo / Spheros', 'Songz / Kelin', 'CAN / J1939', 'Генераторы 24V'],
-      checks: [
-        'Заправка, опрессовка и ремонт компрессоров крышных кондиционеров',
-        'Чистка горелок, замена насосов и ремонт предпусковых отопителей Webasto',
-        'Поиск обрывов, окислений и просадок напряжения в жгутах 24V и шине CAN',
-        'Обслуживание стартеров, генераторов, АКБ и бортовых блоков управления'
-      ]
-    },
-    body: {
-      code: 'УЗЕЛ 06 / КУЗОВ И БЕЗОПАСНОСТЬ',
-      coords: 'L: 12 200 MM · DOORS & ACCESS · ACTIVE: 06 BODY',
-      time: 'Осмотр: 30–45 мин',
-      title: 'Приводы дверей, кузов и подготовка к линии',
-      desc: 'Чёткая и безопасная работа пассажирских дверей, оптики, стеклоочистителей и систем безопасности перед выпуском на маршрут.',
-      tags: ['Пневмоприводы дверей', 'Замки багажников', 'Оптика и свет', 'Подготовка к ТО', 'Трапеция дворников'],
-      checks: [
-        'Регулировка и ремонт пневмоцилиндров, распределителей и датчиков защемления дверей',
-        'Обслуживание петель, уплотнителей и газовых упоров багажных люков',
-        'Регулировка головного света, замена оптики, зеркал и механизмов стеклоочистителей',
-        'Комплексная проверка автобуса перед прохождением техосмотра и дальним рейсом'
-      ]
-    }
-  };
-
-  const ENGINE_PARTS = {
-    head: {
-      code: 'ДВС R6 · E1 / ГОЛОВКА БЛОКА (ГБЦ)',
-      coords: 'INLINE-6 DIESEL · VALVETRAIN · ACTIVE: E1 HEAD',
-      time: 'Проверка: 60–120 мин',
-      title: 'Головка блока цилиндров и клапаны',
-      desc: 'Верхняя часть дизеля, отвечающая за газообмен и герметичность камер сгорания. Критична к перегреву и регламентной регулировке зазоров.',
-      tags: ['Регулировка клапанов', 'Опрессовка ГБЦ', 'Шлифовка плоскости', 'Прокладка ГБЦ', 'Распредвал'],
-      checks: [
-        'Регламентная регулировка тепловых зазоров клапанов каждые 60 000 км',
-        'Проверка прорыва газов в систему охлаждения, замена прокладки ГБЦ',
-        'Опрессовка, фрезеровка плоскости и притирка клапанов на стенде',
-        'Замена маслосъёмных колпачков, направляющих и коромысел'
-      ]
-    },
-    fuel: {
-      code: 'ДВС R6 · E2 / ТОПЛИВНАЯ СИСТЕМА',
-      coords: 'INLINE-6 DIESEL · 1800 BAR RAIL · ACTIVE: E2 COMMON RAIL',
-      time: 'Диагностика: 60 мин',
-      title: 'Рампа Common Rail, ТНВД и форсунки',
-      desc: 'Высокоточная система впрыска высокого давления. От её состояния напрямую зависят расход дизеля, лёгкий зимний запуск и отсутствие дымности.',
-      tags: ['Bosch Common Rail', 'Denso', 'Форсунки', 'ТНВД', 'Сепаратор топлива'],
-      checks: [
-        'Контроль заданного и фактического давления в рампе под нагрузкой',
-        'Тест форсунок на слив в обратку и анализ коррекций по цилиндрам',
-        'Замена медных шайб, уплотнений, дозатора и регулятора давления',
-        'Промывка топливных магистралей и обслуживание сепаратора с подогревом'
-      ]
-    },
-    block: {
-      code: 'ДВС R6 · E3 / БЛОК ЦИЛИНДРОВ И ЦПГ',
-      coords: 'INLINE-6 DIESEL · CRANK & PISTONS · ACTIVE: E3 BLOCK',
-      time: 'Эндоскопия / замер: 90 мин',
-      title: 'Блок цилиндров, поршневая и КШМ',
-      desc: 'Силовая основа двигателя: гильзы, поршни, кольца, коленчатый вал и вкладыши, рассчитанные на сотни тысяч километров пробега при правильном ТО.',
-      tags: ['Замер компрессии', 'Эндоскопия', 'Гильзовка', 'Коленвал и вкладыши', 'Давление масла'],
-      checks: [
-        'Механический замер давления масла и компрессии по всем 6 цилиндрам',
-        'Видеоэндоскопия стенок цилиндров без снятия головки блока',
-        'Замена коренных и шатунных вкладышей, сальников коленвала',
-        'Капитальная переборка ЦПГ с контролем всех зазоров и моментов затяжки'
-      ]
-    },
-    turbo: {
-      code: 'ДВС R6 · E4 / НАДДУВ И ОХЛАЖДЕНИЕ',
-      coords: 'INLINE-6 DIESEL · BOOST & CAC · ACTIVE: E4 TURBO',
-      time: 'Опрессовка: 45–60 мин',
-      title: 'Турбокомпрессор и интеркулер',
-      desc: 'Обеспечивает номинальную тягу автобуса в гору и при полной загрузке 55 пассажиров. Негерметичный патрубок способен снизить мощность на 30%.',
-      tags: ['Holset', 'BorgWarner', 'Garrett', 'Интеркулер', 'Актуатор геометрии'],
-      checks: [
-        'Проверка осевого и радиального люфта ротора турбины и утечек масла',
-        'Дымогенератор и опрессовка впускного тракта, патрубков и интеркулера',
-        'Диагностика актуатора и датчика давления наддува в динамике',
-        'Замена или ремонт турбокомпрессора с обязательной проверкой подачи масла'
-      ]
-    }
-  };
-
-  /* ------------------------------------------------------------------------
-     2. HEADER, MOBILE MENU & SCROLL REVEAL
+     1. HEADER, MOBILE MENU & SCROLL REVEAL
      ------------------------------------------------------------------------ */
   const header = document.getElementById('site-header');
   const heroImg = document.getElementById('hero-img');
@@ -223,194 +74,154 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. INTERACTIVE BLUEPRINT & ENGINE CUTAWAY CONTROLLER
+     2. 3-STEP VISIT CONFIGURATOR & TECHNICAL DOSSIER
      ------------------------------------------------------------------------ */
-  const svgCoach = document.getElementById('svg-coach');
-  const svgEngine = document.getElementById('svg-engine');
-  const bpCoords = document.getElementById('bp-coords');
-  const bpZoneNav = document.getElementById('bp-zone-nav');
-  const bpViewBtns = document.querySelectorAll('[data-bp-view]');
-  const symptomChips = document.querySelectorAll('[data-symptom-target]');
+  const vcfgState = {
+    vehicle: 'coach',
+    task: 'to',
+    urgency: 'planned'
+  };
 
-  const dossierCode = document.getElementById('dossier-code');
-  const dossierTime = document.getElementById('dossier-time');
-  const dossierTitle = document.getElementById('dossier-title');
-  const dossierDesc = document.getElementById('dossier-desc');
-  const dossierTags = document.getElementById('dossier-tags');
-  const dossierList = document.getElementById('dossier-list');
-  const dossierBookBtn = document.getElementById('dossier-book-btn');
+  const VCFG_VEHICLES = {
+    coach: {
+      code: 'V-01',
+      label: 'Туристический автобус',
+      bay: 'Крупногабаритный пост (до 15 м)',
+      prefill: 'Туристический автобус (Yutong / Higer)',
+      mode: 'single'
+    },
+    sprinter: {
+      code: 'V-02',
+      label: 'Микроавтобус / Коммерческий',
+      bay: 'Коммерческий пост',
+      prefill: 'Микроавтобус (Mercedes-Benz Sprinter / Iveco Daily)',
+      mode: 'single'
+    },
+    executive: {
+      code: 'V-03',
+      label: 'Бизнес-вэн / Представительский',
+      bay: 'Пост точного сервиса',
+      prefill: 'Mercedes-Benz V-Class / Бизнес-вэн',
+      mode: 'single'
+    },
+    fleet: {
+      code: 'V-04',
+      label: 'Корпоративный парк (3+ ед.)',
+      bay: 'Выделенная линия по графику',
+      prefill: 'Корпоративный автопарк (3+ единиц)',
+      mode: 'fleet'
+    }
+  };
 
-  let currentBpView = 'coach';
-  let currentCoachZone = 'engine';
-  let currentEnginePart = 'head';
-  let activeSymptomText = '';
+  const VCFG_TASKS = {
+    to: {
+      code: 'LS-01',
+      title: 'Регламентное ТО',
+      summary: 'Проводим плановое обслуживание по пробегу и состоянию узлов с фиксацией полной сервисной карты.',
+      prep: [
+        'Текущий пробег и ориентировочная дата последнего ТО',
+        'VIN / модель и перечень текущих замечаний водителя',
+        'Удобное окно для снятия техники с маршрута'
+      ]
+    },
+    diagnostics: {
+      code: 'LS-02',
+      title: 'Инструментальная диагностика',
+      summary: 'Сканируем электронные блоки, проверяем пневматику, топливную аппаратуру и ходовую под нагрузкой.',
+      prep: [
+        'Коды ошибок или индикаторы на панели, если они появлялись',
+        'Условия проявления: на холодную, под нагрузкой или в движении',
+        'Результаты предыдущих осмотров, если сохранились'
+      ]
+    },
+    repair: {
+      code: 'LS-03',
+      title: 'Агрегатный и слесарный ремонт',
+      summary: 'Согласуем перечень операций, доступность деталей и точный срок возврата автомобиля в эксплуатацию.',
+      prep: [
+        'Узел или заключение диагностики, если причина уже известна',
+        'Предпочтения по оригинальным или проверенным комплектующим',
+        'Желаемая дата готовности транспорта к рейсу'
+      ]
+    },
+    contract: {
+      code: 'LS-04',
+      title: 'Договорное сопровождение парка',
+      summary: 'Выстраиваем регулярный график постановки машин, выделенные окна и единый документооборот с юрлицом.',
+      prep: [
+        'Состав автопарка: марки, модели и количество единиц',
+        'Средние месячные пробеги и интенсивность линии',
+        'Карточка организации для подготовки проекта договора'
+      ]
+    }
+  };
 
-  function renderDossier(item) {
-    dossierCode.textContent = item.code;
-    dossierTime.textContent = item.time;
-    dossierTitle.textContent = item.title;
-    dossierDesc.textContent = item.desc;
-    bpCoords.textContent = item.coords;
+  const VCFG_URGENCY = {
+    planned: {
+      mode: 'Плановый слот по графику',
+      note: 'Подберём точное окно постановки заранее, чтобы не сдвигать рейсы.'
+    },
+    soon: {
+      mode: 'Приоритетное ближайшее окно',
+      note: 'Уточним свободный пост в ближайшие рабочие смены и подтвердим заезд.'
+    },
+    downtime: {
+      mode: 'Срочная приёмка · техника с линии',
+      note: 'Ставим задачу в высокий приоритет для ускоренной диагностики и возврата в строй.'
+    }
+  };
 
-    dossierTags.innerHTML = item.tags
-      .map(t => `<span class="dossier-tag">${t}</span>`)
-      .join('');
+  const vcfgIdEl = document.getElementById('vcfg-dossier-id');
+  const vcfgTitleEl = document.getElementById('vcfg-dossier-title');
+  const vcfgSummaryEl = document.getElementById('vcfg-dossier-summary');
+  const vcfgBayEl = document.getElementById('vcfg-dossier-bay');
+  const vcfgModeEl = document.getElementById('vcfg-dossier-mode');
+  const vcfgPrepEl = document.getElementById('vcfg-dossier-prep');
+  const vcfgApplyBtn = document.getElementById('vcfg-apply-btn');
 
-    dossierList.innerHTML = item.checks
-      .map(c => `<li>${c}</li>`)
-      .join('');
-  }
+  function renderVisitDossier() {
+    const v = VCFG_VEHICLES[vcfgState.vehicle];
+    const t = VCFG_TASKS[vcfgState.task];
+    const u = VCFG_URGENCY[vcfgState.urgency];
 
-  function renderBottomPills() {
-    if (currentBpView === 'coach') {
-      const items = [
-        ['engine', '01', 'Двигатель (задний отсек)'],
-        ['transmission', '02', 'КПП и ведущий мост'],
-        ['pneumatics', '03', 'Пневматика и тормоза'],
-        ['chassis', '04', 'Ходовая и рулевое'],
-        ['climate', '05', 'Климат и CAN-электрика'],
-        ['body', '06', 'Кузов и приводы дверей']
-      ];
-      bpZoneNav.style.gridTemplateColumns = '';
-      bpZoneNav.innerHTML = items.map(([key, num, label]) => `
-        <button type="button" class="bp-zone-pill ${key === currentCoachZone ? 'is-active' : ''}" data-zone="${key}">
-          <span class="bp-pill-num">${num}</span> ${label}
-        </button>
-      `).join('');
-    } else {
-      const items = [
-        ['head', 'E1', 'Головка блока (ГБЦ)'],
-        ['fuel', 'E2', 'Топливная Common Rail'],
-        ['block', 'E3', 'Блок цилиндров и ЦПГ'],
-        ['turbo', 'E4', 'Турбокомпрессор']
-      ];
-      bpZoneNav.style.gridTemplateColumns = 'repeat(2, 1fr)';
-      bpZoneNav.innerHTML = items.map(([key, num, label]) => `
-        <button type="button" class="bp-zone-pill ${key === currentEnginePart ? 'is-active' : ''}" data-engine-part="${key}">
-          <span class="bp-pill-num">${num}</span> ${label}
-        </button>
-      `).join('');
+    if (vcfgIdEl) vcfgIdEl.textContent = `SPEC // ${v.code} · ${t.code}`;
+    if (vcfgTitleEl) vcfgTitleEl.textContent = `${t.title} · ${v.label}`;
+    if (vcfgSummaryEl) vcfgSummaryEl.textContent = `${t.summary} ${u.note}`;
+    if (vcfgBayEl) vcfgBayEl.textContent = v.bay;
+    if (vcfgModeEl) vcfgModeEl.textContent = u.mode;
+    if (vcfgPrepEl) {
+      vcfgPrepEl.innerHTML = t.prep.map(line => `<li>${line}</li>`).join('');
     }
   }
 
-  function selectCoachZone(zoneKey, keepSymptom = false) {
-    if (!COACH_ZONES[zoneKey]) return;
-    currentCoachZone = zoneKey;
-    if (!keepSymptom) {
-      activeSymptomText = '';
-      symptomChips.forEach(c => c.classList.toggle('is-active', c.dataset.symptomTarget === zoneKey));
-    }
-
-    svgCoach.querySelectorAll('[data-zone]').forEach(el => {
-      el.classList.toggle('is-active', el.dataset.zone === zoneKey);
+  document.querySelectorAll('[data-vcfg-group]').forEach(group => {
+    const key = group.dataset.vcfgGroup;
+    group.querySelectorAll('.vcfg-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.vcfg-pill').forEach(b => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        vcfgState[key] = btn.dataset.value;
+        renderVisitDossier();
+      });
     });
-    bpZoneNav.querySelectorAll('[data-zone]').forEach(el => {
-      el.classList.toggle('is-active', el.dataset.zone === zoneKey);
-    });
+  });
 
-    renderDossier(COACH_ZONES[zoneKey]);
+  if (vcfgApplyBtn) {
+    vcfgApplyBtn.addEventListener('click', () => {
+      const v = VCFG_VEHICLES[vcfgState.vehicle];
+      const t = VCFG_TASKS[vcfgState.task];
+      const u = VCFG_URGENCY[vcfgState.urgency];
+      openBookingDrawer({
+        mode: v.mode,
+        brand: v.prefill,
+        fleetCount: v.mode === 'fleet' ? 5 : undefined,
+        context: `${t.title} · ${v.label} (${u.mode})`,
+        taskPrefill: `Спецификация ${v.code}/${t.code}: ${t.title}. Режим приёмки: ${u.mode}.`
+      });
+    });
   }
 
-  function selectEnginePart(partKey) {
-    if (!ENGINE_PARTS[partKey]) return;
-    currentEnginePart = partKey;
-
-    svgEngine.querySelectorAll('[data-engine-part]').forEach(el => {
-      el.classList.toggle('is-active', el.dataset.enginePart === partKey);
-    });
-    bpZoneNav.querySelectorAll('[data-engine-part]').forEach(el => {
-      el.classList.toggle('is-active', el.dataset.enginePart === partKey);
-    });
-
-    renderDossier(ENGINE_PARTS[partKey]);
-  }
-
-  function switchBlueprintView(view) {
-    currentBpView = view;
-    bpViewBtns.forEach(btn => {
-      const active = btn.dataset.bpView === view;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
-
-    svgCoach.classList.toggle('is-hidden', view !== 'coach');
-    svgEngine.classList.toggle('is-hidden', view !== 'engine');
-    renderBottomPills();
-
-    if (view === 'coach') {
-      selectCoachZone(currentCoachZone, true);
-    } else {
-      activeSymptomText = '';
-      symptomChips.forEach(c => c.classList.toggle('is-active', c.dataset.symptomTarget === 'engine'));
-      selectEnginePart(currentEnginePart);
-    }
-  }
-
-  bpViewBtns.forEach(btn => {
-    btn.addEventListener('click', () => switchBlueprintView(btn.dataset.bpView));
-  });
-
-  // Delegate clicks & keyboard on coach SVG
-  svgCoach.addEventListener('click', (e) => {
-    const target = e.target.closest('[data-zone]');
-    if (target) selectCoachZone(target.dataset.zone);
-  });
-  svgCoach.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      const target = e.target.closest('[data-zone]');
-      if (target) {
-        e.preventDefault();
-        selectCoachZone(target.dataset.zone);
-      }
-    }
-  });
-
-  // Delegate clicks & keyboard on engine SVG
-  svgEngine.addEventListener('click', (e) => {
-    const target = e.target.closest('[data-engine-part]');
-    if (target) selectEnginePart(target.dataset.enginePart);
-  });
-  svgEngine.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      const target = e.target.closest('[data-engine-part]');
-      if (target) {
-        e.preventDefault();
-        selectEnginePart(target.dataset.enginePart);
-      }
-    }
-  });
-
-  // Delegate clicks on bottom zone pills
-  bpZoneNav.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (!btn) return;
-    if (btn.dataset.zone) selectCoachZone(btn.dataset.zone);
-    if (btn.dataset.enginePart) selectEnginePart(btn.dataset.enginePart);
-  });
-
-  // Symptom Triage Chips
-  symptomChips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      const zone = chip.dataset.symptomTarget;
-      activeSymptomText = chip.dataset.symptomLabel;
-      symptomChips.forEach(c => c.classList.toggle('is-active', c === chip));
-      if (currentBpView !== 'coach') switchBlueprintView('coach');
-      selectCoachZone(zone, true);
-    });
-  });
-
-  // Book from Dossier
-  dossierBookBtn.addEventListener('click', () => {
-    const activeData = currentBpView === 'coach' ? COACH_ZONES[currentCoachZone] : ENGINE_PARTS[currentEnginePart];
-    const summary = activeSymptomText
-      ? `${activeData.title} · Симптом: ${activeSymptomText}`
-      : `${activeData.code}: ${activeData.title}`;
-    openBookingDrawer({
-      mode: 'single',
-      context: summary,
-      taskPrefill: `Диагностика / ремонт узла: ${activeData.title}${activeSymptomText ? '. Симптом: ' + activeSymptomText : ''}.`
-    });
-  });
+  renderVisitDossier();
 
   /* ------------------------------------------------------------------------
      4. INTERACTIVE MAINTENANCE & FLEET CONFIGURATOR
