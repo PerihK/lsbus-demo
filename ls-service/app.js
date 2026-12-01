@@ -211,6 +211,8 @@
   const vcfgModeEl = document.getElementById('vcfg-dossier-mode');
   const vcfgPrepEl = document.getElementById('vcfg-dossier-prep');
   const vcfgApplyBtn = document.getElementById('vcfg-apply-btn');
+  const vcfgMobileTag = document.getElementById('vcfg-mobile-tag');
+  const vcfgMobileTitle = document.getElementById('vcfg-mobile-title');
 
   const mileageWrap = document.getElementById('vcfg-mileage-wrap');
   const fleetWrap = document.getElementById('vcfg-fleet-wrap');
@@ -266,6 +268,8 @@
 
     if (vcfgBayEl) vcfgBayEl.textContent = v.bay;
     if (vcfgModeEl) vcfgModeEl.textContent = u.mode;
+    if (vcfgMobileTag) vcfgMobileTag.textContent = `${isFleet ? vcfg.fleetSize + ' ед.' : reg.tag} · ${timeText.replace(' на посту', '')}`;
+    if (vcfgMobileTitle) vcfgMobileTitle.textContent = `${t.title} · ${v.label}`;
 
     const listItems = [...t.prep];
     vcfg.addons.forEach((_, name) => listItems.push(`Дополнительно: ${name}`));
@@ -621,6 +625,7 @@
   };
 
   const mapZones = document.querySelectorAll('.map-zone');
+  const mapPills = document.querySelectorAll('[data-bay-btn]');
   const mapLabel = document.getElementById('map-active-label');
   const mapTitle = document.getElementById('map-bay-title');
   const mapDesc = document.getElementById('map-bay-desc');
@@ -631,6 +636,7 @@
     const b = BAY_INFO[key];
     if (!b) return;
     mapZones.forEach(z => z.classList.toggle('is-active', z.dataset.bay === key));
+    mapPills.forEach(p => p.classList.toggle('is-active', p.dataset.bayBtn === key));
     if (mapLabel) mapLabel.textContent = b.label;
     if (mapTitle) mapTitle.textContent = b.title;
     if (mapDesc) mapDesc.textContent = b.desc;
@@ -650,6 +656,8 @@
       }
     });
   });
+
+  mapPills.forEach(pill => pill.addEventListener('click', () => selectBay(pill.dataset.bayBtn)));
 
   /* ------------------------------------------------------------------------
      6. FAQ, TOAST & SLIDE-OVER BOOKING DRAWER
