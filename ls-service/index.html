@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="assets/ls-service-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
@@ -30,12 +30,11 @@
       </a>
 
       <nav class="main-nav" aria-label="Основная навигация">
-        <a href="#configurator" class="nav-link">Подбор визита</a>
-        <a href="#services" class="nav-link">Услуги</a>
-        <a href="#reglament" class="nav-link">Регламент ТО</a>
-        <a href="#station" class="nav-link">Станция</a>
+        <a href="#configurator" class="nav-link">Конфигуратор</a>
+        <a href="#services" class="nav-link">Диагностика и услуги</a>
+        <a href="#protocol" class="nav-link">Как проходит визит</a>
         <a href="#fleet" class="nav-link">Автопаркам</a>
-        <a href="#contacts" class="nav-link">Контакты</a>
+        <a href="#contacts" class="nav-link">Схема въезда</a>
       </nav>
 
       <div class="header-actions">
@@ -60,11 +59,10 @@
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <nav class="mobile-nav-list" aria-label="Мобильное меню">
       <a href="#configurator" class="mobile-nav-link">Конфигуратор визита <span>01</span></a>
-      <a href="#services" class="mobile-nav-link">Направления сервиса <span>02</span></a>
-      <a href="#reglament" class="mobile-nav-link">Регламент и интервалы ТО <span>03</span></a>
-      <a href="#station" class="mobile-nav-link">Станция и порядок визита <span>04</span></a>
-      <a href="#fleet" class="mobile-nav-link">Для автопарков (B2B) <span>05</span></a>
-      <a href="#contacts" class="mobile-nav-link">Адрес въезда и FAQ <span>06</span></a>
+      <a href="#services" class="mobile-nav-link">Диагностика и услуги <span>02</span></a>
+      <a href="#protocol" class="mobile-nav-link">Как проходит визит <span>03</span></a>
+      <a href="#fleet" class="mobile-nav-link">Для автопарков (B2B) <span>04</span></a>
+      <a href="#contacts" class="mobile-nav-link">Схема въезда и FAQ <span>05</span></a>
     </nav>
     <div class="mobile-menu-foot">
       <p class="mobile-menu-meta">Ленинградское шоссе, 99 · +7 (812) 329-0-329</p>
@@ -76,7 +74,7 @@
 
   <main>
     <!-- ===================================================================
-         SECTION 01 — EDITORIAL LIGHT HERO (CRISP UNOBSTRUCTED PHOTOGRAPHY)
+         SECTION 01 — EDITORIAL LIGHT HERO WITH INTERACTIVE FLEET STAGE
          =================================================================== -->
     <section class="hero" aria-label="Главный экран">
       <div class="container">
@@ -91,14 +89,14 @@
               работать <span class="hero-title-accent">на линии.</span>
             </h1>
             <p class="hero-lead">
-              Профильная инженерная станция технического обслуживания, компьютерной диагностики и агрегатного ремонта туристических, коммерческих и корпоративных автобусов. Обслуживаем по стандартам собственного автопарка LSBUS.
+              Профильная инженерная станция ТО, дилерской компьютерной диагностики и агрегатного ремонта туристических, коммерческих и корпоративных автобусов. Обслуживаем по стандартам собственного автопарка LSBUS.
             </p>
             <div class="hero-ctas">
               <button type="button" class="btn btn-signal btn-lg" data-open-booking data-booking-mode="single">
                 Записаться в бокс <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
               <a href="#configurator" class="btn btn-outline btn-lg">
-                Подобрать параметры визита <span class="btn-arrow" aria-hidden="true">↓</span>
+                Собрать план визита <span class="btn-arrow" aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -121,8 +119,8 @@
                 <dd>Колонны 44 т + ямы</dd>
               </div>
               <div class="spec-row">
-                <dt>Тип техники</dt>
-                <dd>Автобусы и микроавтобусы</dd>
+                <dt>Платформы</dt>
+                <dd>Yutong · Higer · MB · Iveco</dd>
               </div>
               <div class="spec-row">
                 <dt>Работа с парками</dt>
@@ -132,19 +130,54 @@
           </aside>
         </div>
 
-        <!-- Crystal-clear, full-contrast real fleet photograph — zero milky overlay -->
+        <!-- Interactive Real Fleet Visual Switcher -->
         <figure class="hero-visual">
+          <div class="hero-stage-bar">
+            <div class="hero-stage-tabs" role="tablist" aria-label="Классы обслуживаемой техники">
+              <button type="button" class="stage-tab is-active" role="tab" aria-selected="true"
+                data-hero-img="assets/real-fleet-lineup.jpg"
+                data-hero-tag="ПАРК LSBUS · 53–55 МЕСТ И МИКРОАВТОБУСЫ"
+                data-hero-spec="Сквозные посты · до 15 метров · 44 т">
+                Весь парк
+              </button>
+              <button type="button" class="stage-tab" role="tab" aria-selected="false"
+                data-hero-img="assets/real-yutong-side.jpg"
+                data-hero-tag="ТУРИСТИЧЕСКИЕ ЛАЙНЕРЫ · YUTONG / HIGER"
+                data-hero-spec="ДВС Weichai / Cummins · КПП ZF · ECAS">
+                Автобусы 12–15 м
+              </button>
+              <button type="button" class="stage-tab" role="tab" aria-selected="false"
+                data-hero-img="assets/real-sprinter-907.jpg"
+                data-hero-tag="КОММЕРЧЕСКИЙ КЛАСС · SPRINTER / IVECO DAILY"
+                data-hero-spec="Регламент ТО · ходовая · тормоза · электрика">
+                Микроавтобусы
+              </button>
+              <button type="button" class="stage-tab" role="tab" aria-selected="false"
+                data-hero-img="assets/real-black-fleet.jpg"
+                data-hero-tag="БИЗНЕС-КОЛОННЫ · V-CLASS / MAYBACH / SPRINTER"
+                data-hero-spec="Выделенные окна · чистовая приёмка">
+                Бизнес и VIP-парк
+              </button>
+            </div>
+            <span class="hero-stage-spec" id="hero-stage-spec">Сквозные посты · до 15 метров · 44 т</span>
+          </div>
+
           <div class="hero-photo-frame">
             <img
               src="assets/real-fleet-lineup.jpg"
-              alt="Автопарк туристических автобусов и микроавтобусов LSBUS на обслуживании в LS service"
+              alt="Автопарк туристических автобусов и микроавтобусов LSBUS"
               class="hero-photo"
-              id="hero-img"
+              id="hero-photo"
               width="1800"
               height="1200"
               fetchpriority="high"
             >
+            <div class="hero-photo-pill" id="hero-photo-pill">
+              <span class="live-dot live-dot--red" aria-hidden="true"></span>
+              <span id="hero-photo-tag">ПАРК LSBUS · 53–55 МЕСТ И МИКРОАВТОБУСЫ</span>
+            </div>
           </div>
+
           <figcaption class="hero-metrics">
             <div class="hero-metric">
               <div class="hero-metric-val">4 <span>поста</span></div>
@@ -167,7 +200,7 @@
       </div>
     </section>
 
-    <!-- Precision Capabilities Ribbon -->
+    <!-- Capabilities Ticker -->
     <div class="brands-ribbon" aria-label="Ключевые направления станции LS service">
       <div class="brands-track">
         <span class="brand-item">ПЛАНОВОЕ ТО-1 / ТО-2 / ТО-3</span>
@@ -194,7 +227,7 @@
     </div>
 
     <!-- ===================================================================
-         SECTION 02 — 3-STEP VISIT CONFIGURATOR & TECHNICAL DOSSIER
+         SECTION 02 — LIVE VISUAL 3-STEP VISIT CONFIGURATOR + DOSSIER
          =================================================================== -->
     <section class="section-pad section-tint" id="configurator" aria-labelledby="configurator-heading">
       <div class="container">
@@ -203,21 +236,22 @@
             <div class="section-eyebrow">
               <span>01</span>
               <span class="eyebrow-rule" aria-hidden="true"></span>
-              КОНФИГУРАТОР ВИЗИТА
+              ИНТЕРАКТИВНЫЙ КОНФИГУРАТОР ВИЗИТА
             </div>
             <h2 class="section-title" id="configurator-heading">Соберите параметры визита<br>за 20 секунд.</h2>
             <p class="section-lead">
-              Укажите класс техники, задачу и режим графика — система соберёт протокол приёмки, чек-лист подготовки и перенесёт готовую спецификацию прямо в заявку.
+              Выбирайте класс техники, задачу, пробег и доп-проверки — справа в реальном времени собирается карточка вашей машины, время на посту и готовое техдосье для мастера.
             </p>
           </div>
           <div class="section-head-meta">
-            ПОДГОТОВКА СПЕЦИФИКАЦИИ<br>
-            ДО ПРИЕЗДА В БОКС<br>
-            LS SERVICE · САНКТ-ПЕТЕРБУРГ
+            ЖИВОЙ РАСЧЁТ РЕГЛАМЕНТА<br>
+            И ВРЕМЕНИ НА ПОСТУ<br>
+            ПЕРЕДАЧА В ЗАЯВКУ В 1 КЛИК
           </div>
         </div>
 
         <div class="cfg-grid" data-reveal>
+          <!-- LEFT: Interactive 3-Step Builder + Live Slider + Add-on Chips -->
           <div class="cfg-controls">
             <div class="cfg-step">
               <div class="cfg-step-head">
@@ -226,19 +260,31 @@
               </div>
               <div class="cfg-options" data-vcfg-group="vehicle">
                 <button class="cfg-pill is-selected" type="button" data-value="coach">
-                  <span class="cfg-pill-code">V-01</span>
+                  <span class="cfg-pill-top">
+                    <span class="cfg-pill-code">V-01</span>
+                    <span class="cfg-pill-sub">53–55 мест</span>
+                  </span>
                   <span class="cfg-pill-label">Туристический автобус</span>
                 </button>
                 <button class="cfg-pill" type="button" data-value="sprinter">
-                  <span class="cfg-pill-code">V-02</span>
+                  <span class="cfg-pill-top">
+                    <span class="cfg-pill-code">V-02</span>
+                    <span class="cfg-pill-sub">16–20 мест</span>
+                  </span>
                   <span class="cfg-pill-label">Микроавтобус / Коммерческий</span>
                 </button>
                 <button class="cfg-pill" type="button" data-value="executive">
-                  <span class="cfg-pill-code">V-03</span>
+                  <span class="cfg-pill-top">
+                    <span class="cfg-pill-code">V-03</span>
+                    <span class="cfg-pill-sub">VIP / V-Class</span>
+                  </span>
                   <span class="cfg-pill-label">Бизнес-вэн / Представительский</span>
                 </button>
                 <button class="cfg-pill" type="button" data-value="fleet">
-                  <span class="cfg-pill-code">V-04</span>
+                  <span class="cfg-pill-top">
+                    <span class="cfg-pill-code">V-04</span>
+                    <span class="cfg-pill-sub">B2B / Договор</span>
+                  </span>
                   <span class="cfg-pill-label">Корпоративный парк (3+ ед.)</span>
                 </button>
               </div>
@@ -251,28 +297,73 @@
               </div>
               <div class="cfg-options" data-vcfg-group="task">
                 <button class="cfg-pill is-selected" type="button" data-value="to">
-                  <span class="cfg-pill-code">#LS-01</span>
+                  <span class="cfg-pill-top">
+                    <span class="cfg-pill-code">#LS-01</span>
+                    <span class="cfg-pill-sub">Регламент</span>
+                  </span>
                   <span class="cfg-pill-label">Плановое ТО</span>
                 </button>
                 <button class="cfg-pill" type="button" data-value="diagnostics">
-                  <span class="cfg-pill-code">#LS-02</span>
+                  <span class="cfg-pill-top">
+                    <span class="cfg-pill-code">#LS-02</span>
+                    <span class="cfg-pill-sub">Сканер + яма</span>
+                  </span>
                   <span class="cfg-pill-label">Диагностика / Симптомы</span>
                 </button>
                 <button class="cfg-pill" type="button" data-value="repair">
-                  <span class="cfg-pill-code">#LS-03</span>
+                  <span class="cfg-pill-top">
+                    <span class="cfg-pill-code">#LS-03</span>
+                    <span class="cfg-pill-sub">Агрегаты</span>
+                  </span>
                   <span class="cfg-pill-label">Ремонт узла / Агрегата</span>
                 </button>
                 <button class="cfg-pill" type="button" data-value="contract">
-                  <span class="cfg-pill-code">#LS-04</span>
+                  <span class="cfg-pill-top">
+                    <span class="cfg-pill-code">#LS-04</span>
+                    <span class="cfg-pill-sub">График парка</span>
+                  </span>
                   <span class="cfg-pill-label">Договор на обслуживание</span>
                 </button>
+              </div>
+            </div>
+
+            <!-- Live Tactile Slider: Mileage (for 1 vehicle) OR Fleet Size (for fleet) -->
+            <div class="cfg-slider-box">
+              <div id="vcfg-mileage-wrap">
+                <div class="cfg-slider-head">
+                  <span class="cfg-step-num">ПАРАМЕТР</span>
+                  <label for="vcfg-mileage">Текущий пробег машины</label>
+                  <strong id="vcfg-mileage-out">60 000 км · ТО-2</strong>
+                </div>
+                <input type="range" id="vcfg-mileage" class="cfg-range" min="15000" max="360000" step="15000" value="60000">
+                <div class="cfg-range-marks">
+                  <span>15 тыс. (ТО-1)</span>
+                  <span>60 тыс. (ТО-2)</span>
+                  <span>120 тыс. (ТО-3)</span>
+                  <span>360 тыс.+</span>
+                </div>
+              </div>
+
+              <div id="vcfg-fleet-wrap" style="display:none;">
+                <div class="cfg-slider-head">
+                  <span class="cfg-step-num">ПАРАМЕТР</span>
+                  <label for="vcfg-fleet-size">Количество машин в автопарке</label>
+                  <strong id="vcfg-fleet-out">8 единиц · 2 окна / нед</strong>
+                </div>
+                <input type="range" id="vcfg-fleet-size" class="cfg-range" min="3" max="30" step="1" value="8">
+                <div class="cfg-range-marks">
+                  <span>3 машины</span>
+                  <span>10 машин</span>
+                  <span>20 машин</span>
+                  <span>30+ машин</span>
+                </div>
               </div>
             </div>
 
             <div class="cfg-step">
               <div class="cfg-step-head">
                 <span class="cfg-step-num">ШАГ 03</span>
-                <h3>Приоритет и график</h3>
+                <h3>Приоритет и дополнительные проверки</h3>
               </div>
               <div class="cfg-options cfg-options--three" data-vcfg-group="urgency">
                 <button class="cfg-pill is-selected" type="button" data-value="planned">
@@ -288,10 +379,27 @@
                   <span class="cfg-pill-label">Срочно · снята с линии</span>
                 </button>
               </div>
+
+              <!-- Interactive Add-on Checkboxes -->
+              <div class="cfg-addons" aria-label="Дополнительные проверки">
+                <button type="button" class="addon-chip" data-addon="Климат / Webasto" data-addon-hours="1">
+                  <span class="addon-plus">+</span> Проверка Webasto / кондиционера
+                </button>
+                <button type="button" class="addon-chip" data-addon="Пневмосистема и ECAS" data-addon-hours="0.5">
+                  <span class="addon-plus">+</span> Тест пневмоконтуров и ECAS
+                </button>
+                <button type="button" class="addon-chip" data-addon="Сход-развал / ходовая" data-addon-hours="1">
+                  <span class="addon-plus">+</span> Ревизия передней оси и тормозов
+                </button>
+                <button type="button" class="addon-chip" data-addon="Подбор запчастей со склада" data-addon-hours="0">
+                  <span class="addon-plus">+</span> Зарезервировать запчасти заранее
+                </button>
+              </div>
             </div>
           </div>
 
-          <aside class="dossier-card" aria-live="polite">
+          <!-- RIGHT: Live Visual Technical Dossier with Switching Real Fleet Photo + Time Meter -->
+          <aside class="dossier-card" aria-live="polite" id="dossier-card">
             <div class="dossier-top">
               <span class="dossier-tag">
                 <span class="live-dot live-dot--red" aria-hidden="true"></span>
@@ -300,15 +408,35 @@
               <span class="dossier-id" id="vcfg-dossier-id">SPEC // V-01 · LS-01</span>
             </div>
 
+            <!-- Live Switching Vehicle Photo Preview -->
+            <div class="dossier-preview">
+              <img src="assets/real-yutong-side.jpg" alt="Выбранный класс техники" id="vcfg-dossier-img">
+              <div class="dossier-preview-badges">
+                <span class="dossier-badge-navy" id="vcfg-dossier-reg">ТО-2 · 60 000 КМ</span>
+                <span class="dossier-badge-white" id="vcfg-dossier-time">≈ 3.5 — 5 ч на посту</span>
+              </div>
+            </div>
+
             <div class="dossier-body">
               <h3 id="vcfg-dossier-title">Регламентное ТО · Туристический автобус</h3>
               <p class="dossier-summary" id="vcfg-dossier-summary">
-                Проводим плановое обслуживание по пробегу и состоянию узлов с фиксацией полной сервисной карты. Подберём точное окно постановки заранее, чтобы не сдвигать рейсы.
+                Проводим плановое обслуживание по пробегу и состоянию узлов с фиксацией полной сервисной карты.
               </p>
+
+              <!-- Visual Load / Duration Meter -->
+              <div class="dossier-meter">
+                <div class="dossier-meter-head">
+                  <span class="meta-label">ЗАГРУЗКА ПОСТА И ПРИОРИТЕТ</span>
+                  <strong id="vcfg-meter-label">Плановый слот · 4 операции</strong>
+                </div>
+                <div class="dossier-meter-track">
+                  <div class="dossier-meter-fill" id="vcfg-meter-fill" style="width: 48%;"></div>
+                </div>
+              </div>
 
               <div class="dossier-meta">
                 <div>
-                  <span class="meta-label">ПОСТ / БОКС</span>
+                  <span class="meta-label">ВЫДЕЛЕННЫЙ ПОСТ</span>
                   <strong id="vcfg-dossier-bay">Крупногабаритный пост (до 15 м)</strong>
                 </div>
                 <div>
@@ -318,12 +446,8 @@
               </div>
 
               <div class="dossier-checklist">
-                <span class="meta-label">ЧТО ПОДГОТОВИТЬ К ВИЗИТУ</span>
-                <ul id="vcfg-dossier-prep">
-                  <li>Текущий пробег и ориентировочная дата последнего ТО</li>
-                  <li>VIN / модель и перечень текущих замечаний водителя</li>
-                  <li>Удобное окно для снятия техники с маршрута</li>
-                </ul>
+                <span class="meta-label">СОСТАВ РАБОТ И ПОДГОТОВКА</span>
+                <ul id="vcfg-dossier-prep"></ul>
               </div>
             </div>
 
@@ -339,7 +463,7 @@
     </section>
 
     <!-- ===================================================================
-         SECTION 03 — CAPABILITIES & UNIFIED REAL FLEET GALLERY
+         SECTION 03 — INTERACTIVE DIAGNOSTICS & SERVICE SHOWROOM
          =================================================================== -->
     <section class="section-pad section-white" id="services">
       <div class="container">
@@ -348,378 +472,211 @@
             <div class="section-eyebrow">
               <span>02</span>
               <span class="eyebrow-rule" aria-hidden="true"></span>
-              НАПРАВЛЕНИЯ СЕРВИСА
+              СИМПТОМЫ И НАПРАВЛЕНИЯ СЕРВИСА
             </div>
-            <h2 class="section-title">Инженерная база под любую<br>задачу коммерческой техники.</h2>
+            <h2 class="section-title">Нажмите на симптом или узел —<br>увидите протокол проверки.</h2>
             <p class="section-lead">
-              От регламентного ТО между рейсами до сложного агрегатного ремонта. Работаем с дилерским инструментом, динамометрическим контролем и прозрачной сметой.
+              Не нужно угадывать название услуги: выберите, что происходит с машиной, или переключите направление в списке ниже.
             </p>
           </div>
           <div class="section-head-meta">
-            4 ПРОФИЛЬНЫХ ПОСТА<br>
+            6 ИНЖЕНЕРНЫХ НАПРАВЛЕНИЙ<br>
             КОНТРОЛЬ ПО 48 ТОЧКАМ<br>
             ГАРАНТИЯ НА РАБОТЫ
           </div>
         </div>
 
-        <!-- Unified Daylight Fleet Triptych (Clean Captions Below Photos) -->
-        <div class="fleet-triptych" data-reveal>
-          <article class="photo-card">
-            <div class="photo-card-media">
-              <img src="assets/real-spb-duo.jpg" alt="Туристический автобус Yutong и Mercedes-Benz Sprinter в Санкт-Петербурге" loading="lazy">
-            </div>
-            <div class="photo-card-body">
-              <span class="photo-card-kicker">01 / ТУРИСТИЧЕСКИЕ АВТОБУСЫ</span>
-              <h3>Yutong, Higer, King Long, Setra</h3>
-              <p>Полноразмерные посты до 15 м для двигателей Weichai/Cummins, КПП ZF и пневмоподвески ECAS.</p>
-            </div>
-          </article>
-
-          <article class="photo-card">
-            <div class="photo-card-media">
-              <img src="assets/real-sprinter-907.jpg" alt="Микроавтобус Mercedes-Benz Sprinter 907" loading="lazy">
-            </div>
-            <div class="photo-card-body">
-              <span class="photo-card-kicker">02 / МИКРОАВТОБУСЫ И ВЭНЫ</span>
-              <h3>Mercedes-Benz Sprinter и V-Class</h3>
-              <p>Дилерская диагностика, плановое ТО, тормозная система, подвеска и климатические установки салона.</p>
-            </div>
-          </article>
-
-          <article class="photo-card">
-            <div class="photo-card-media">
-              <img src="assets/real-iveco-daily.jpg" alt="Коммерческий микроавтобус Iveco Daily" loading="lazy">
-            </div>
-            <div class="photo-card-body">
-              <span class="photo-card-kicker">03 / КОММЕРЧЕСКИЙ ТРАНСПОРТ</span>
-              <h3>Iveco Daily и служебные парки</h3>
-              <p>Быстрое регламентное обслуживание, ремонт ходовой, электрики и подготовка к ежедневным рейсам.</p>
-            </div>
-          </article>
+        <!-- Quick Interactive Symptom Triage Bar -->
+        <div class="symptom-bar" role="group" aria-label="Быстрый выбор по симптому" data-reveal>
+          <span class="symptom-label">Что беспокоит?</span>
+          <button type="button" class="symptom-chip is-active" data-service-jump="to">Подошёл срок ТО</button>
+          <button type="button" class="symptom-chip" data-service-jump="diag">Ошибка EDC / чек на панели</button>
+          <button type="button" class="symptom-chip" data-service-jump="engine">Потеря тяги / дым / перегрев</button>
+          <button type="button" class="symptom-chip" data-service-jump="chassis">Уходит воздух / стук в подвеске</button>
+          <button type="button" class="symptom-chip" data-service-jump="trans">Рывки КПП / буксует сцепление</button>
+          <button type="button" class="symptom-chip" data-service-jump="climate">Не работает Webasto / кондиционер / двери</button>
         </div>
 
-        <!-- 6-Cell Engineering Capabilities Matrix -->
-        <div class="services-grid" data-reveal>
-          <article class="service-card">
-            <div>
-              <div class="service-card-top">
-                <span class="service-num">01 / ТО</span>
-                <span class="service-sla">от 2 часов</span>
-              </div>
-              <h3 class="service-title">Плановое ТО и регламент</h3>
-              <p class="service-desc">Регламентное обслуживание ТО-1, ТО-2, ТО-3 и сезонная подготовка с учётом реального пробега и режима маршрутов.</p>
-              <ul class="service-ops">
-                <li>Замена масел ДВС, КПП, редуктора и всех фильтров</li>
-                <li>Шприцевание узлов, проверка приводных ремней и жидкостей</li>
-                <li>Карта профилактического осмотра по 48 точкам</li>
-              </ul>
-            </div>
-            <button type="button" class="service-cta" data-open-booking data-booking-context="Плановое ТО и регламент">
-              Записать на ТО <span aria-hidden="true">→</span>
+        <!-- Interactive 2-Column Split Showroom -->
+        <div class="showroom-grid" data-reveal>
+          <!-- Left: 6 Interactive Rows -->
+          <div class="showroom-list" role="tablist" aria-label="Направления сервиса">
+            <button type="button" class="showroom-row is-active" data-svc="to" role="tab" aria-selected="true">
+              <span class="showroom-idx">01</span>
+              <span class="showroom-row-text">
+                <strong>Плановое ТО и регламент</strong>
+                <span>ТО-1 / ТО-2 / ТО-3 · масла, фильтры, 48 точек</span>
+              </span>
+              <span class="showroom-sla">от 2 ч</span>
             </button>
-          </article>
 
-          <article class="service-card">
-            <div>
-              <div class="service-card-top">
-                <span class="service-num">02 / ECU</span>
-                <span class="service-sla">60–90 мин</span>
-              </div>
-              <h3 class="service-title">Компьютерная диагностика</h3>
-              <p class="service-desc">Глубокий поиск причин ошибок на приборной панели, потери мощности, аварийного режима КПП и сбоев пневматики.</p>
-              <ul class="service-ops">
-                <li>Чтение и расшифровка кодов ECU, EBS, ABS, ECAS, КПП</li>
-                <li>Проверка проводки, датчиков и CAN-шины под нагрузкой</li>
-                <li>Письменный диагностический лист с планом ремонта</li>
-              </ul>
-            </div>
-            <button type="button" class="service-cta" data-open-booking data-booking-context="Компьютерная диагностика">
-              Записать на диагностику <span aria-hidden="true">→</span>
+            <button type="button" class="showroom-row" data-svc="diag" role="tab" aria-selected="false">
+              <span class="showroom-idx">02</span>
+              <span class="showroom-row-text">
+                <strong>Компьютерная диагностика</strong>
+                <span>ECU, EBS, ABS, ECAS, CAN-шина J1939</span>
+              </span>
+              <span class="showroom-sla">60–90 мин</span>
             </button>
-          </article>
 
-          <article class="service-card">
-            <div>
-              <div class="service-card-top">
-                <span class="service-num">03 / ДВС</span>
-                <span class="service-sla">по дефектовке</span>
-              </div>
-              <h3 class="service-title">Двигатели и топливная</h3>
-              <p class="service-desc">Текущий и капитальный ремонт дизельных моторов Weichai, Cummins, Yuchai, Mercedes-Benz, MAN и Iveco.</p>
-              <ul class="service-ops">
-                <li>Ремонт ГБЦ, регулировка тепловых зазоров клапанов</li>
-                <li>Диагностика и замена форсунок Common Rail, ТНВД, турбин</li>
-                <li>Ремонт системы охлаждения, радиаторов и вискомуфт</li>
-              </ul>
-            </div>
-            <button type="button" class="service-cta" data-open-booking data-booking-context="Ремонт двигателя и топливной системы">
-              Обсудить ремонт ДВС <span aria-hidden="true">→</span>
+            <button type="button" class="showroom-row" data-svc="engine" role="tab" aria-selected="false">
+              <span class="showroom-idx">03</span>
+              <span class="showroom-row-text">
+                <strong>Двигатели и топливная система</strong>
+                <span>Weichai, Cummins, Yuchai, MB, Common Rail</span>
+              </span>
+              <span class="showroom-sla">по дефектовке</span>
             </button>
-          </article>
 
-          <article class="service-card">
-            <div>
-              <div class="service-card-top">
-                <span class="service-num">04 / ХОДОВАЯ</span>
-                <span class="service-sla">1 смена</span>
-              </div>
-              <h3 class="service-title">Подвеска, тормоза и воздух</h3>
-              <p class="service-desc">Восстановление плавности хода, герметичности пневмоконтуров и эффективности тормозной системы.</p>
-              <ul class="service-ops">
-                <li>Замена пневмобаллонов, кранов уровня пола, осушителя</li>
-                <li>Переборка и замена суппортов, дисков, колодок, энергоаккумуляторов</li>
-                <li>Замена шкворней, рулевых тяг, сайлентблоков и амортизаторов</li>
-              </ul>
-            </div>
-            <button type="button" class="service-cta" data-open-booking data-booking-context="Ходовая, тормоза и пневматика">
-              Записать на осмотр ходовой <span aria-hidden="true">→</span>
+            <button type="button" class="showroom-row" data-svc="chassis" role="tab" aria-selected="false">
+              <span class="showroom-idx">04</span>
+              <span class="showroom-row-text">
+                <strong>Подвеска, тормоза и пневматика</strong>
+                <span>Пневмобаллоны, суппорты, шкворни, осушитель</span>
+              </span>
+              <span class="showroom-sla">1 смена</span>
             </button>
-          </article>
 
-          <article class="service-card">
-            <div>
-              <div class="service-card-top">
-                <span class="service-num">05 / КПП</span>
-                <span class="service-sla">1–3 дня</span>
-              </div>
-              <h3 class="service-title">Трансмиссия и редукторы</h3>
-              <p class="service-desc">Обслуживание механических и автоматических коробок ZF, Fast Gear, Voith, Allison, сцепления и задних мостов.</p>
-              <ul class="service-ops">
-                <li>Замена комплекта сцепления, выжимного подшипника и ПГУ</li>
-                <li>Ремонт и калибровка КПП, замена сальников и масла</li>
-                <li>Ремонт карданных валов, крестовин и редуктора ведущего моста</li>
-              </ul>
-            </div>
-            <button type="button" class="service-cta" data-open-booking data-booking-context="Трансмиссия, сцепление и редукторы">
-              Записать по трансмиссии <span aria-hidden="true">→</span>
+            <button type="button" class="showroom-row" data-svc="trans" role="tab" aria-selected="false">
+              <span class="showroom-idx">05</span>
+              <span class="showroom-row-text">
+                <strong>Трансмиссия, сцепление и мосты</strong>
+                <span>ZF, Fast Gear, Voith, ПГУ, редукторы</span>
+              </span>
+              <span class="showroom-sla">1–3 дня</span>
             </button>
-          </article>
 
-          <article class="service-card">
-            <div>
-              <div class="service-card-top">
-                <span class="service-num">06 / КЛИМАТ</span>
-                <span class="service-sla">от 2 часов</span>
-              </div>
-              <h3 class="service-title">Климат, электрика и двери</h3>
-              <p class="service-desc">Комфорт пассажиров и безотказная работа бортовых систем в петербургскую зиму и летний туристический пик.</p>
-              <ul class="service-ops">
-                <li>Обслуживание крышных кондиционеров, компрессоров и магистралей</li>
-                <li>Ремонт автономных предпусковых отопителей Webasto / Eberspächer</li>
-                <li>Регулировка и ремонт пневмоприводов пассажирских дверей</li>
-              </ul>
-            </div>
-            <button type="button" class="service-cta" data-open-booking data-booking-context="Климат, отопители, электрика и двери">
-              Записать по электрике / климату <span aria-hidden="true">→</span>
+            <button type="button" class="showroom-row" data-svc="climate" role="tab" aria-selected="false">
+              <span class="showroom-idx">06</span>
+              <span class="showroom-row-text">
+                <strong>Климат, электрика и приводы дверей</strong>
+                <span>Webasto, кондиционеры, жгуты 24V, двери</span>
+              </span>
+              <span class="showroom-sla">от 2 ч</span>
             </button>
-          </article>
+          </div>
+
+          <!-- Right: Live Visual Inspection Stage -->
+          <div class="showroom-stage" id="showroom-stage" aria-live="polite">
+            <div class="showroom-media">
+              <img src="assets/real-spb-duo.jpg" alt="Обслуживание автобусов и микроавтобусов LS service" id="svc-img">
+              <div class="showroom-media-bar">
+                <span id="svc-code">01 / ПЛАНОВОЕ ТО</span>
+                <span id="svc-sla-badge">Срок на посту: от 2 часов</span>
+              </div>
+            </div>
+            <div class="showroom-body">
+              <h3 id="svc-title">Плановое ТО и регламент</h3>
+              <p id="svc-desc">Регламентное обслуживание ТО-1, ТО-2, ТО-3 и сезонная подготовка с учётом реального пробега и режима маршрутов.</p>
+
+              <div class="svc-tags" id="svc-tags"></div>
+
+              <div class="svc-checks-wrap">
+                <span class="meta-label">ЧТО ВЫПОЛНЯЕТ МАСТЕР НА ПОСТУ</span>
+                <ul class="svc-checks" id="svc-checks"></ul>
+              </div>
+
+              <div class="showroom-foot">
+                <button type="button" class="btn btn-signal" id="svc-book-btn">
+                  <span>Записать по этому направлению</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+                <span class="showroom-note" id="svc-note">Согласуем смету и запчасти до начала работ</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         SECTION 04 — MAINTENANCE INTERVALS (CLEAN ENGINEERING MATRIX)
+         SECTION 04 — INTERACTIVE 4-STAGE VISIT PROTOCOL (LIVE PREVIEW)
          =================================================================== -->
-    <section class="section-pad section-tint" id="reglament">
+    <section class="section-pad section-tint" id="protocol">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
             <div class="section-eyebrow">
               <span>03</span>
               <span class="eyebrow-rule" aria-hidden="true"></span>
-              РЕГЛАМЕНТНЫЕ ИНТЕРВАЛЫ
+              ПРОЗРАЧНЫЙ ПРОТОКОЛ ВИЗИТА
             </div>
-            <h2 class="section-title">Понятные карты ТО без лишних<br>позиций в заказ-наряде.</h2>
+            <h2 class="section-title">Посмотрите, как проходит<br>каждый этап в боксе.</h2>
             <p class="section-lead">
-              Работаем по заводским регламентам с поправкой на реальные петербургские условия эксплуатации: пробки, реагенты, зимние пуски и полную загрузку.
+              LS service вырос на базе петербургского перевозчика LSBUS — мы сами выпускаем технику на линию каждый день. Переключайте шаги, чтобы увидеть, что вы получаете на каждом этапе.
             </p>
-          </div>
-          <div class="section-head-meta">
-            ТО-1 · ТО-2 · ТО-3<br>
-            СЕЗОННАЯ ПОДГОТОВКА<br>
-            ФИКСАЦИЯ В КАРТЕ VIN
-          </div>
-        </div>
-
-        <div class="reglament-grid" data-reveal>
-          <article class="reg-card">
-            <div class="reg-head">
-              <span class="reg-code">ТО-1</span>
-              <span class="reg-km">каждые 15–20 тыс. км</span>
-            </div>
-            <h3>Базовый сервис</h3>
-            <p class="reg-time">Время на посту: 2–3 часа</p>
-            <ul class="service-ops">
-              <li>Замена моторного масла, масляного и топливных фильтров</li>
-              <li>Осмотр ходовой на яме, проверка остатка колодок и дисков</li>
-              <li>Шприцевание, контроль жидкостей и герметичности систем</li>
-            </ul>
-            <button type="button" class="service-cta" data-open-booking data-booking-context="Регламент ТО-1 (15–20 тыс. км)">
-              Записать на ТО-1 <span aria-hidden="true">→</span>
-            </button>
-          </article>
-
-          <article class="reg-card">
-            <div class="reg-head">
-              <span class="reg-code">ТО-2</span>
-              <span class="reg-km">каждые 45–60 тыс. км</span>
-            </div>
-            <h3>Расширенный регламент</h3>
-            <p class="reg-time">Время на посту: 4–6 часов</p>
-            <ul class="service-ops">
-              <li>Все операции ТО-1 + воздушный и салонный фильтры</li>
-              <li>Замена патрона осушителя и диагностика ECU / EBS / ECAS</li>
-              <li>Проверка приводных ремней, роликов, люфтов рулевого</li>
-            </ul>
-            <button type="button" class="service-cta" data-open-booking data-booking-context="Расширенное ТО-2 (45–60 тыс. км)">
-              Записать на ТО-2 <span aria-hidden="true">→</span>
-            </button>
-          </article>
-
-          <article class="reg-card">
-            <div class="reg-head">
-              <span class="reg-code">ТО-3</span>
-              <span class="reg-km">от 120 тыс. км</span>
-            </div>
-            <h3>Большое агрегатное ТО</h3>
-            <p class="reg-time">Время на посту: 1 смена</p>
-            <ul class="service-ops">
-              <li>Замена масел в КПП, редукторе заднего моста и ГУР</li>
-              <li>Регулировка тепловых зазоров клапанов двигателя</li>
-              <li>Полная ревизия тормозных суппортов, пневмобаллонов и шкворней</li>
-            </ul>
-            <button type="button" class="service-cta" data-open-booking data-booking-context="Большое ТО-3 (120+ тыс. км)">
-              Записать на ТО-3 <span aria-hidden="true">→</span>
-            </button>
-          </article>
-
-          <article class="reg-card">
-            <div class="reg-head">
-              <span class="reg-code">СЕЗОН</span>
-              <span class="reg-km">весна / осень</span>
-            </div>
-            <h3>Сезонная подготовка</h3>
-            <p class="reg-time">Время на посту: 3–4 часа</p>
-            <ul class="service-ops">
-              <li>Ревизия Webasto / Eberspächer или крышного кондиционера</li>
-              <li>Проверка плотности антифриза, АКБ под нагрузкой и генератора</li>
-              <li>Регулировка приводов пассажирских дверей и осушителя воздуха</li>
-            </ul>
-            <button type="button" class="service-cta" data-open-booking data-booking-context="Сезонная подготовка автобуса">
-              Записать на подготовку <span aria-hidden="true">→</span>
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 05 — STATION HERITAGE & 4-STEP PROTOCOL (LIGHT)
-         =================================================================== -->
-    <section class="section-pad section-white" id="station">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <div class="section-eyebrow">
-              <span>04</span>
-              <span class="eyebrow-rule" aria-hidden="true"></span>
-              СТАНЦИЯ И ПОРЯДОК ВИЗИТА
-            </div>
-            <h2 class="section-title">Создано практиками перевозок —<br>для тех, кто ценит ресурс.</h2>
           </div>
           <div class="section-head-meta">
             ГРУППА КОМПАНИЙ LSBUS<br>
-            ОПЫТ ЭКСПЛУАТАЦИИ<br>
-            HIGER · YUTONG · SPRINTER
+            4 ПРОЗРАЧНЫХ ЭТАПА<br>
+            БЕЗ СКРЫТЫХ ДОПРАБОТ
           </div>
         </div>
 
-        <!-- Clean Split Heritage Card (Unobstructed Real Photo + Light Text Panel) -->
-        <div class="station-split" data-reveal>
-          <div class="station-split-media">
-            <img src="assets/real-yutong-side.jpg" alt="Туристический автобус Yutong автопарка LSBUS" loading="lazy">
+        <!-- Interactive Stepper Progress Bar -->
+        <div class="stepper-shell" data-reveal>
+          <div class="stepper-bar">
+            <div class="stepper-progress" id="stepper-progress" style="width: 25%;"></div>
           </div>
-          <div class="station-split-body">
-            <span class="heritage-pill">СТАНДАРТ СОБСТВЕННОГО ПАРКА LSBUS</span>
-            <h3>Мы сами выпускаем автобусы на линию каждый день — и знаем цену часа простоя.</h3>
-            <p>
-              LS service вырос на инженерной базе петербургского перевозчика LSBUS (Higer V12 PRO, Yutong ZK6128H, ZK6122H9, Mercedes-Benz Sprinter, Iveco Daily). Поэтому у нас нет случайных механиков и компромиссов по качеству узлов.
-            </p>
-            <div class="station-split-actions">
-              <button type="button" class="btn btn-signal btn-sm" data-open-booking data-booking-mode="single">
-                Забронировать пост →
-              </button>
-              <a href="https://lsbus.spb.ru/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                Автопарк LSBUS ↗
-              </a>
-            </div>
+
+          <div class="stepper-tabs" role="tablist" aria-label="Этапы визита">
+            <button type="button" class="stepper-tab is-active" data-proto="0" role="tab" aria-selected="true">
+              <span class="stepper-num">01</span>
+              <strong>Бронь поста</strong>
+              <span>Фиксируем окно</span>
+            </button>
+            <button type="button" class="stepper-tab" data-proto="1" role="tab" aria-selected="false">
+              <span class="stepper-num">02</span>
+              <strong>Сканер и яма</strong>
+              <span>Карта 48 точек</span>
+            </button>
+            <button type="button" class="stepper-tab" data-proto="2" role="tab" aria-selected="false">
+              <span class="stepper-num">03</span>
+              <strong>Фото-дефектовка</strong>
+              <span>Смета до ключа</span>
+            </button>
+            <button type="button" class="stepper-tab" data-proto="3" role="tab" aria-selected="false">
+              <span class="stepper-num">04</span>
+              <strong>ОТК и выдача</strong>
+              <span>Возврат на линию</span>
+            </button>
           </div>
-        </div>
 
-        <!-- 4-Step Protocol -->
-        <div class="protocol-grid" data-reveal>
-          <article class="protocol-step">
-            <div class="protocol-step-head">
-              <span class="protocol-num">01</span>
-              <span class="protocol-tag">БРОНЬ ПОСТА</span>
+          <!-- Dynamic Stage Card -->
+          <div class="stepper-stage" aria-live="polite">
+            <div class="stepper-info">
+              <span class="heritage-pill" id="proto-pill">ЭТАП 01 / БРОНЬ ПОСТА · 15 МИНУТ</span>
+              <h3 id="proto-title">Закрепляем сквозной пост под ваш график рейсов</h3>
+              <p id="proto-desc">
+                Вы передаёте марку, пробег и время, когда автобус должен вернуться на маршрут. Мастер-приёмщик подтверждает свободный пост, пропуск на территорию и заранее резервирует ходовые фильтры.
+              </p>
+              <div class="stepper-nav-btns">
+                <button type="button" class="btn btn-outline btn-sm" id="proto-prev">← Назад</button>
+                <button type="button" class="btn btn-navy btn-sm" id="proto-next">Следующий этап →</button>
+              </div>
             </div>
-            <h4>Заявка и окно въезда</h4>
-            <p>Вы сообщаете марку, пробег, задачу и когда автобус должен вернуться на маршрут. Мастер закрепляет пост и подтверждает въезд.</p>
-          </article>
 
-          <article class="protocol-step">
-            <div class="protocol-step-head">
-              <span class="protocol-num">02</span>
-              <span class="protocol-tag">ОСМОТР</span>
-            </div>
-            <h4>Приёмка и диагностика</h4>
-            <p>Фиксируем состояние машины, подключаем дилерский сканер и проверяем заявленный узел на яме или подкатных колоннах.</p>
-          </article>
-
-          <article class="protocol-step">
-            <div class="protocol-step-head">
-              <span class="protocol-num">03</span>
-              <span class="protocol-tag">ПРОЗРАЧНОСТЬ</span>
-            </div>
-            <h4>Дефектовка и смета</h4>
-            <p>Показываем выявленные дефекты на фото или видео в мессенджере, согласуем перечень работ, детали и точный срок.</p>
-          </article>
-
-          <article class="protocol-step">
-            <div class="protocol-step-head">
-              <span class="protocol-num">04</span>
-              <span class="protocol-tag">ВЫХОД НА ЛИНИЮ</span>
-            </div>
-            <h4>Ремонт, ОТК и выдача</h4>
-            <p>Выполняем работы, проводим контрольную проверку систем и тестовый запуск. Выдаём закрывающие документы и карту следующего ТО.</p>
-          </article>
-        </div>
-
-        <div class="protocol-guarantee" data-reveal>
-          <p>
-            <strong>Инженерное правило LS service:</strong> ни одна дополнительная операция не добавляется в заказ-наряд без вашего прямого подтверждения сметы и сроков.
-          </p>
-          <button type="button" class="btn btn-signal btn-sm" data-open-booking data-booking-mode="single">
-            Забронировать окно
-          </button>
+            <!-- Interactive Live Artifact Preview (Changes per step!) -->
+            <div class="stepper-artifact" id="proto-artifact"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         SECTION 06 — B2B FLEET COMMAND (LIGHT EXECUTIVE BLOCK)
+         SECTION 05 — EXECUTIVE B2B FLEET (CONTRAST ANCHOR BLOCK)
          =================================================================== -->
-    <section class="section-pad section-tint" id="fleet">
+    <section class="section-pad fleet-anchor" id="fleet">
       <div class="container">
         <div class="fleet-layout">
           <div data-reveal>
-            <div class="section-eyebrow">
-              <span>05</span>
+            <div class="section-eyebrow section-eyebrow--light">
+              <span>04</span>
               <span class="eyebrow-rule" aria-hidden="true"></span>
-              КОРПОРАТИВНЫМ АВТОПАРКАМ
+              КОРПОРАТИВНЫМ АВТОПАРКАМ (B2B)
             </div>
-            <h2 class="section-title">Обслуживание колонн<br>по графику рейсов.</h2>
-            <p class="section-lead">
+            <h2 class="section-title section-title--on-dark">Обслуживание колонн<br>по графику рейсов.</h2>
+            <p class="section-lead section-lead--on-dark">
               Работаем с туристическими перевозчиками, транспортными компаниями, служебными развозками и детскими маршрутами по Санкт-Петербургу и Ленинградской области.
             </p>
 
@@ -727,13 +684,13 @@
               <img src="assets/real-black-fleet.jpg" alt="Колонна представительского и коммерческого транспорта LSBUS" loading="lazy">
             </div>
 
-            <div class="fleet-cta-box">
-              <p>
-                Подготовьте список техники (марки, модели, количество машин) — закрепим персонального мастера-приёмщика и рассчитаем индивидуальный график ТО без снятия машин в часы пик.
-              </p>
-              <button type="button" class="btn btn-signal" data-open-booking data-booking-mode="fleet" data-booking-context="Обслуживание автопарка по договору (B2B)">
-                Обсудить договор для автопарка <span class="btn-arrow" aria-hidden="true">→</span>
+            <div class="fleet-cta-row">
+              <button type="button" class="btn btn-signal btn-lg" data-open-booking data-booking-mode="fleet" data-booking-context="Обслуживание автопарка по договору (B2B)">
+                Обсудить договор для парка <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
+              <a href="https://lsbus.spb.ru/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark btn-lg">
+                Наш автопарк LSBUS ↗
+              </a>
             </div>
           </div>
 
@@ -767,62 +724,89 @@
     </section>
 
     <!-- ===================================================================
-         SECTION 07 — LOGISTICS, LIGHT ARCHITECTURAL ACCESS DIAGRAM & FAQ
+         SECTION 06 — INTERACTIVE CLICKABLE BAY & GATE MAP + FAQ
          =================================================================== -->
     <section class="section-pad section-white" id="contacts">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
             <div class="section-eyebrow">
-              <span>06</span>
+              <span>05</span>
               <span class="eyebrow-rule" aria-hidden="true"></span>
-              ВЪЕЗД НА СТАНЦИЮ И ВОПРОСЫ
+              ИНТЕРАКТИВНАЯ СХЕМА ВЪЕЗДА И ВОПРОСЫ
             </div>
-            <h2 class="section-title">Удобный заезд для длинных<br>автобусов и всё перед визитом.</h2>
+            <h2 class="section-title">Удобный заезд для длинных<br>автобусов · Ленинградское ш., 99.</h2>
           </div>
           <div class="section-head-meta">
-            ООО «ЛС-СЕРВИС»<br>
-            ЛЕНИНГРАДСКОЕ ШОССЕ, 99<br>
-            ПОДТВЕРЖДЕНИЕ ТОЧКИ ВЪЕЗДА
+            НАЖМИТЕ НА ЛЮБОЙ ПОСТ НА СХЕМЕ,<br>
+            ЧТОБЫ ПОСМОТРЕТЬ ОБОРУДОВАНИЕ<br>
+            И ТРАЕКТОРИЮ ЗАЕЗДА
           </div>
         </div>
 
         <div class="contacts-grid">
           <div class="access-card" data-reveal>
-            <!-- Clean Light Architectural Gate Scheme (Navy + Signal Red) -->
+            <!-- Interactive Clickable Light Architectural Bay Scheme -->
             <div class="access-map-stage">
               <div class="access-map-header">
-                <span>СХЕМА ЗАЕЗДА И МАНЕВРИРОВАНИЯ</span>
-                <strong>ДО 15 М · ВОРОТА 4.5 М</strong>
+                <span>СХЕМА ПОСТОВ · КЛИКНИТЕ ПО ПОСТУ</span>
+                <strong id="map-active-label">ПОСТ 01 · ЯМА (15 М)</strong>
               </div>
-              <svg viewBox="0 0 560 190" width="100%" role="img" aria-label="Схема удобного въезда для 12–15 метровых автобусов на Ленинградское шоссе, 99">
-                <rect x="0" y="138" width="560" height="36" fill="#e6ecf5"/>
-                <line x1="0" y1="156" x2="560" y2="156" stroke="#8b9bb5" stroke-dasharray="12 10" stroke-width="1.5"/>
-                <text x="16" y="151" fill="#0a1f44" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">ЛЕНИНГРАДСКОЕ ШОССЕ, 99 →</text>
+              <svg viewBox="0 0 560 198" width="100%" class="interactive-map-svg" id="interactive-map" role="img" aria-label="Интерактивная схема постов LS service на Ленинградском шоссе, 99">
+                <!-- Highway -->
+                <rect x="0" y="146" width="560" height="36" fill="#e6ecf5"/>
+                <line x1="0" y1="164" x2="560" y2="164" stroke="#8b9bb5" stroke-dasharray="12 10" stroke-width="1.5"/>
+                <text x="16" y="159" fill="#0a1f44" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">ЛЕНИНГРАДСКОЕ ШОССЕ, 99 →</text>
 
-                <path d="M 40 150 Q 130 150 156 106 L 156 64 Q 156 44 188 44 L 288 44" fill="none" stroke="#d61f26" stroke-width="2.5" stroke-dasharray="6 4"/>
-                <polygon points="288,39 298,44 288,49" fill="#d61f26"/>
+                <!-- Dynamic Entry Path -->
+                <path id="map-route-path" d="M 40 158 Q 130 158 156 112 L 156 58 Q 156 44 188 44 L 314 44" fill="none" stroke="#d61f26" stroke-width="2.6" stroke-dasharray="6 4"/>
+                <circle id="map-route-dot" cx="314" cy="44" r="4.5" fill="#d61f26"/>
 
-                <rect x="134" y="110" width="44" height="10" rx="2" fill="#0a1f44" fill-opacity="0.12" stroke="#0a1f44" stroke-width="1.2"/>
-                <text x="188" y="119" fill="#0a1f44" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">ВЪЕЗД / КПП (Ш 5.2 М)</text>
-
-                <g transform="translate(308, 16)">
-                  <rect x="0" y="0" width="224" height="98" rx="4" fill="#ffffff" stroke="#0a1f44" stroke-width="1.4"/>
-                  <text x="12" y="18" fill="#0a1f44" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">РЕМЗОНА LS SERVICE (4 ПОСТА)</text>
-                  <rect x="12" y="28" width="92" height="24" rx="2" fill="rgba(214,31,38,0.10)" stroke="#d61f26"/>
-                  <text x="58" y="44" fill="#d61f26" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" text-anchor="middle">ПОСТ 01 · ЯМА</text>
-                  <rect x="116" y="28" width="96" height="24" rx="2" fill="#f4f6f9" stroke="#c3cfdf"/>
-                  <text x="164" y="44" fill="#33435e" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">ПОСТ 02 · КОЛОННЫ</text>
-                  <rect x="12" y="60" width="92" height="24" rx="2" fill="#f4f6f9" stroke="#c3cfdf"/>
-                  <text x="58" y="76" fill="#33435e" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">ПОСТ 03 · ДИАГН.</text>
-                  <rect x="116" y="60" width="96" height="24" rx="2" fill="#f4f6f9" stroke="#c3cfdf"/>
-                  <text x="164" y="76" fill="#33435e" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">ПОСТ 04 · АГРЕГАТ</text>
+                <!-- Gate Checkpost -->
+                <g class="map-zone" data-bay="gate" tabindex="0" role="button" aria-label="КПП и въезд на территорию">
+                  <rect x="134" y="116" width="46" height="12" rx="2" class="map-rect"/>
+                  <text x="188" y="125" class="map-gate-text" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">ВЪЕЗД / КПП (Ш 5.2 М)</text>
                 </g>
 
-                <rect x="20" y="24" width="98" height="62" rx="3" fill="#ffffff" stroke="#b6c4d8" stroke-dasharray="3 3"/>
-                <text x="69" y="52" fill="#33435e" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" text-anchor="middle">СТОЯНКА</text>
-                <text x="69" y="66" fill="#5d6c85" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">ОЖИДАНИЯ</text>
+                <!-- 4 Interactive Service Bays -->
+                <g transform="translate(308, 14)">
+                  <rect x="0" y="0" width="230" height="106" rx="5" fill="#ffffff" stroke="#0a1f44" stroke-width="1.4"/>
+                  <text x="12" y="18" fill="#0a1f44" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">РЕМЗОНА LS SERVICE (4 ПОСТА)</text>
+
+                  <g class="map-zone is-active" data-bay="bay1" tabindex="0" role="button" aria-label="Пост 01: смотровая яма">
+                    <rect x="12" y="28" width="98" height="30" rx="3" class="map-rect"/>
+                    <text x="61" y="47" class="map-text" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">ПОСТ 01 · ЯМА</text>
+                  </g>
+
+                  <g class="map-zone" data-bay="bay2" tabindex="0" role="button" aria-label="Пост 02: подкатные колонны 44 тонны">
+                    <rect x="120" y="28" width="98" height="30" rx="3" class="map-rect"/>
+                    <text x="169" y="47" class="map-text" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">ПОСТ 02 · КОЛОННЫ</text>
+                  </g>
+
+                  <g class="map-zone" data-bay="bay3" tabindex="0" role="button" aria-label="Пост 03: компьютерная диагностика">
+                    <rect x="12" y="66" width="98" height="30" rx="3" class="map-rect"/>
+                    <text x="61" y="85" class="map-text" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">ПОСТ 03 · ДИАГН.</text>
+                  </g>
+
+                  <g class="map-zone" data-bay="bay4" tabindex="0" role="button" aria-label="Пост 04: агрегатный ремонт">
+                    <rect x="120" y="66" width="98" height="30" rx="3" class="map-rect"/>
+                    <text x="169" y="85" class="map-text" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">ПОСТ 04 · АГРЕГАТ</text>
+                  </g>
+                </g>
+
+                <!-- Waiting Parking -->
+                <g class="map-zone" data-bay="parking" tabindex="0" role="button" aria-label="Стоянка ожидания для колонн">
+                  <rect x="18" y="24" width="102" height="66" rx="4" class="map-rect map-rect--dashed"/>
+                  <text x="69" y="54" class="map-text" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">СТОЯНКА</text>
+                  <text x="69" y="68" class="map-subtext" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">ОЖИДАНИЯ</text>
+                </g>
               </svg>
+
+              <!-- Live Selected Bay Description -->
+              <div class="map-inspector" id="map-inspector" aria-live="polite">
+                <strong id="map-bay-title">Пост 01 · Сквозная смотровая яма (до 15 м)</strong>
+                <p id="map-bay-desc">Быстрое плановое ТО, замена масел, диагностика ходовой, суппортов и пневмоподвески с LED-подсветкой по всей длине автобуса.</p>
+              </div>
             </div>
 
             <div class="access-body">
@@ -830,21 +814,6 @@
               <p class="access-note">
                 Перед выездом подтвердите с мастером-приёмщиком точное время визита, свободный пост и точку въезда на территорию — встретим у ворот.
               </p>
-
-              <div class="access-specs">
-                <div class="access-spec">
-                  <span>Высота ворот</span>
-                  <strong>4.5 метра</strong>
-                </div>
-                <div class="access-spec">
-                  <span>Длина техники</span>
-                  <strong>до 15 метров</strong>
-                </div>
-                <div class="access-spec">
-                  <span>Режим приёмки</span>
-                  <strong>08:00 — 21:00</strong>
-                </div>
-              </div>
 
               <div class="access-actions">
                 <button type="button" class="btn btn-navy btn-sm" id="copy-address-btn">
@@ -869,7 +838,7 @@
                 </button>
                 <div class="faq-panel" style="max-height:240px;">
                   <div class="faq-panel-inner">
-                    Достаточно марки и модели автобуса, ориентировочного пробега и краткого описания задачи. Если на приборной панели есть код ошибки или у вас на руках заключение прошлой диагностики — добавьте их в заявку, это сэкономит до 40 минут при приёмке.
+                    Достаточно марки и модели автобуса, ориентировочного пробега и краткого описания задачи. Если на приборной панели есть код ошибки или заключение прошлой диагностики — добавьте их в заявку, это сэкономит до 40 минут при приёмке.
                   </div>
                 </div>
               </div>
@@ -893,7 +862,7 @@
                 </button>
                 <div class="faq-panel">
                   <div class="faq-panel-inner">
-                    Да. Выберите вкладку «Автопарк» в форме записи или конфигураторе, укажите количество машин и модели. Подпишем договор (работаем по безналу с НДС / без НДС и ЭДО) и составим поочерёдный график ТО без простоя колонны.
+                    Да. Выберите «Корпоративный парк» в конфигураторе выше или в форме записи, укажите количество машин и модели. Подпишем договор (безнал с НДС / без НДС и ЭДО) и составим поочерёдный график ТО без простоя колонны.
                   </div>
                 </div>
               </div>
@@ -928,7 +897,7 @@
     </section>
 
     <!-- ===================================================================
-         CLOSING CTA (CLEAN LIGHT BAR)
+         CLOSING CTA
          =================================================================== -->
     <section class="closing-cta">
       <div class="container closing-inner">
@@ -949,7 +918,7 @@
   </main>
 
   <!-- =====================================================================
-       FOOTER (ANCHORED DEEP BRAND NAVY)
+       FOOTER
        ===================================================================== -->
   <footer class="site-footer">
     <div class="container">
@@ -967,9 +936,9 @@
           <h4 class="footer-col-title">Разделы</h4>
           <ul class="footer-links">
             <li><a href="#configurator">Конфигуратор визита</a></li>
-            <li><a href="#services">Направления сервиса</a></li>
-            <li><a href="#reglament">Регламент ТО</a></li>
-            <li><a href="#station">Станция и порядок визита</a></li>
+            <li><a href="#services">Диагностика и услуги</a></li>
+            <li><a href="#protocol">Как проходит визит</a></li>
+            <li><a href="#fleet">Для автопарков (B2B)</a></li>
           </ul>
         </div>
 
@@ -1049,7 +1018,7 @@
 
         <div class="form-field">
           <label for="f-task">Задача или симптомы</label>
-          <textarea id="f-task" rows="3" maxlength="800" placeholder="Плановое ТО, ошибка на панели, стук в подвеске или пожелания по окну въезда"></textarea>
+          <textarea id="f-task" rows="4" maxlength="800" placeholder="Плановое ТО, ошибка на панели, стук в подвеске или пожелания по окну въезда"></textarea>
         </div>
 
         <div class="form-row-2">
