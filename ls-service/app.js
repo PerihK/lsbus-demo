@@ -1,29 +1,20 @@
 /* ==========================================================================
-   LS SERVICE — Interactive Engineering Engine
-   Blueprint Inspector · R6 Cutaway · Maintenance Configurator · Booking Drawer
+   LS SERVICE — Interactive Engine (3-Step Configurator + FAQ + Booking Drawer)
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  /* ------------------------------------------------------------------------
-     1. HEADER, MOBILE MENU & SCROLL REVEAL
-     ------------------------------------------------------------------------ */
+  /* 1. Header, Active Nav, Mobile Menu & Scroll Reveal */
   const header = document.getElementById('site-header');
-  const heroImg = document.getElementById('hero-img');
   const menuToggle = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link'));
 
   window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    header.classList.toggle('is-scrolled', y > 24);
-    if (heroImg && y < 900) {
-      heroImg.style.transform = `scale(${1.03 + y * 0.00008}) translateY(${y * 0.09}px)`;
-    }
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 20);
   }, { passive: true });
 
-  // Active nav highlighting
   const sections = navLinks
     .map(link => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
@@ -40,24 +31,24 @@
     sections.forEach(sec => navObserver.observe(sec));
   }
 
-  // Mobile Menu
   function setMobileMenu(open) {
+    if (!menuToggle || !mobileMenu) return;
     menuToggle.setAttribute('aria-expanded', String(open));
     mobileMenu.classList.toggle('is-open', open);
     mobileMenu.setAttribute('aria-hidden', String(!open));
     document.body.classList.toggle('drawer-open', open);
   }
 
-  menuToggle.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    setMobileMenu(!isOpen);
-  });
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setMobileMenu(!isOpen);
+    });
+    mobileMenu.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('click', () => setMobileMenu(false));
+    });
+  }
 
-  mobileMenu.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('click', () => setMobileMenu(false));
-  });
-
-  // Scroll Reveal
   const revealEls = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {
     const revealObs = new IntersectionObserver((entries, obs) => {
@@ -67,15 +58,13 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     revealEls.forEach(el => revealObs.observe(el));
   } else {
     revealEls.forEach(el => el.classList.add('is-visible'));
   }
 
-  /* ------------------------------------------------------------------------
-     2. 3-STEP VISIT CONFIGURATOR & TECHNICAL DOSSIER
-     ------------------------------------------------------------------------ */
+  /* 2. 3-Step Visit Configurator & Live Technical Dossier */
   const vcfgState = {
     vehicle: 'coach',
     task: 'to',
@@ -196,9 +185,9 @@
 
   document.querySelectorAll('[data-vcfg-group]').forEach(group => {
     const key = group.dataset.vcfgGroup;
-    group.querySelectorAll('.vcfg-pill').forEach(btn => {
+    group.querySelectorAll('.cfg-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        group.querySelectorAll('.vcfg-pill').forEach(b => b.classList.remove('is-selected'));
+        group.querySelectorAll('.cfg-pill').forEach(b => b.classList.remove('is-selected'));
         btn.classList.add('is-selected');
         vcfgState[key] = btn.dataset.value;
         renderVisitDossier();
@@ -223,221 +212,20 @@
 
   renderVisitDossier();
 
-  /* ------------------------------------------------------------------------
-     4. INTERACTIVE MAINTENANCE & FLEET CONFIGURATOR
-     ------------------------------------------------------------------------ */
-  const calcState = {
-    mode: 'single',
-    brand: 'Yutong',
-    mileage: 60000,
-    fleetCount: 8,
-    task: 'to'
-  };
-
-  const calcModeBtns = document.querySelectorAll('[data-calc-mode]');
-  const calcBrandChips = document.querySelectorAll('#calc-brand-chips .select-chip');
-  const calcBrandDisplay = document.getElementById('calc-brand-display');
-  const sliderSingleWrap = document.getElementById('calc-slider-single');
-  const sliderFleetWrap = document.getElementById('calc-slider-fleet');
-  const mileageInput = document.getElementById('calc-mileage');
-  const mileageVal = document.getElementById('calc-mileage-val');
-  const fleetInput = document.getElementById('calc-fleet-count');
-  const fleetVal = document.getElementById('calc-fleet-val');
-  const taskCards = document.querySelectorAll('#calc-task-grid .task-card');
-
-  const consoleBadge = document.getElementById('console-badge');
-  const consoleTitle = document.getElementById('console-title');
-  const consoleMeta = document.getElementById('console-meta');
-  const consoleDuration = document.getElementById('console-duration');
-  const consoleBay = document.getElementById('console-bay');
-  const consoleChecklist = document.getElementById('console-checklist');
-  const consolePrep = document.getElementById('console-prep');
-  const calcSubmitBtn = document.getElementById('calc-submit-btn');
-
-  function formatNumber(n) {
-    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  }
-
-  function pluralBuses(n) {
-    const mod10 = n % 10;
-    const mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return `${n} автобус`;
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} автобуса`;
-    return `${n} автобусов`;
-  }
-
-  function updateCalculator() {
-    const { mode, brand, mileage, fleetCount, task } = calcState;
-    const isLightBus = brand.includes('Sprinter');
-
-    let badge = '';
-    let title = '';
-    let meta = '';
-    let duration = '';
-    let bay = '';
-    let checklist = [];
-    let prep = '';
-
-    if (mode === 'fleet') {
-      badge = `ПРОГРАММА B2B · ${fleetCount} ЕД. ТЕХНИКИ`;
-      title = `График обслуживания парка ${brand}`;
-      meta = 'ДОГОВОР · БЕЗНАЛ С НДС / ЭДО · ПЕРСОНАЛЬНЫЙ МАСТЕР';
-      duration = fleetCount >= 12 ? 'Поочерёдно, 2 поста' : 'Межрейсовые окна';
-      bay = fleetCount >= 12 ? 'Резерв 2 постов' : 'Приоритетный пост';
-      checklist = [
-        `Составление индивидуального графика ТО для ${pluralBuses(fleetCount)} без срыва рейсов`,
-        `Резерв ходовых фильтров, масел и расходников на складе под парк ${brand}`,
-        'Единая сервисная история и дефектовка с фото/видео по каждому VIN',
-        'Приоритетная постановка в бокс при внеплановой неисправности на линии',
-        'Ежемесячное закрытие по ЭДО, заказ-нарядам и актам выполненных работ'
-      ];
-      prep = '<strong>Что подготовить:</strong> список техники (марки, модели, год выпуска), желаемый график заездов и реквизиты компании для проекта договора.';
-    } else if (task === 'to') {
-      const isMajor = mileage >= 120000 && mileage % 60000 === 0;
-      const isMid = mileage >= 45000;
-      const tier = isMajor ? 'БОЛЬШОЕ ТО-3' : (isMid ? 'РЕГЛАМЕНТ ТО-2' : 'БАЗОВОЕ ТО-1');
-
-      badge = `${tier} · ${formatNumber(mileage)} КМ`;
-      title = `${isMajor ? 'Комплексное' : (isMid ? 'Расширенное' : 'Регламентное')} ТО для ${brand}`;
-      meta = isLightBus ? 'ПРОФИЛЬ: КОММЕРЧЕСКИЙ МИКРОАВТОБУС · СТАНДАРТ LSBUS' : 'ПРОФИЛЬ: ТУРИСТИЧЕСКИЙ / МЕЖГОРОД · СТАНДАРТ LSBUS';
-      duration = isMajor ? '5 — 7 часов' : (isMid ? '3 — 5 часов' : '2 — 3 часа');
-      bay = isLightBus ? 'Пост коммерч. техники' : '1 сквозной пост (15 м)';
-      checklist = [
-        'Замена моторного масла, масляного, топливных (грубой/тонкой) и воздушного фильтров',
-        'Компьютерное чтение блоков ECU / EBS / ECAS и сброс сервисного интервала',
-        'Осмотр ходовой на яме: пневмобаллоны, суппорты, остаток колодок, рулевые тяги',
-        isMajor
-          ? 'Замена масел в КПП и редукторе моста, регулировка клапанов и ревизия ремней'
-          : 'Проверка приводных ремней, роликов, уровня и плотности антифриза',
-        'Замена патрона осушителя воздуха и проверка герметичности тормозных контуров'
-      ];
-      prep = '<strong>Что подготовить:</strong> VIN-номер для точного подбора OEM-фильтров, текущий пробег и сервисную книжку (при наличии).';
-    } else if (task === 'diag') {
-      badge = `ДИАГНОСТИКА · ${brand.toUpperCase()}`;
-      title = `Инструментальный поиск неисправности`;
-      meta = 'ДИЛЕРСКИЙ СКАНЕР · J1939 · ОСЦИЛЛОГРАФИЯ';
-      duration = '60 — 90 минут';
-      bay = 'Пост диагностики';
-      checklist = [
-        'Считывание активных и архивных кодов ошибок по всем электронным блокам',
-        'Проверка параметров двигателя, наддува и Common Rail в реальном времени',
-        'Механическая ревизия заявленного узла на смотровой яме или колоннах',
-        'Проверка жгутов проводки, датчиков и CAN-шины при плавающих ошибках',
-        'Выдача диагностического листа и фото/видео-дефектовки с планом ремонта'
-      ];
-      prep = '<strong>Что подготовить:</strong> описание условий проявления симптома (на холодную, под нагрузкой, в гору) и фото кодов ошибок на панели.';
-    } else if (task === 'repair') {
-      badge = `АГРЕГАТНЫЙ РЕМОНТ · ${brand.toUpperCase()}`;
-      title = `Ремонт узла по дефектовке`;
-      meta = 'СОГЛАСОВАНИЕ СМЕТЫ ДО НАЧАЛА РАБОТ · ГАРАНТИЯ';
-      duration = 'От 1 смены';
-      bay = 'Агрегатный пост / колонны';
-      checklist = [
-        'Контрольный входной осмотр и верификация ранее выявленной неисправности',
-        'Подбор оригинальных или проверенных OEM-запчастей с подтверждением сроков',
-        'Демонтаж, ремонт или замена узла с контролем заводских моментов затяжки',
-        'Контрольный запуск, компьютерная адаптация / калибровка после сборки',
-        'Выходной контроль ОТК и передача автобуса с закрывающими документами'
-      ];
-      prep = '<strong>Что подготовить:</strong> заключение предыдущей диагностики (если есть), VIN-номер и дату, к которой автобус должен выйти на маршрут.';
-    } else {
-      badge = `СЕЗОННЫЙ СЕРВИС · ${brand.toUpperCase()}`;
-      title = `Сезонная подготовка ${brand} к пику`;
-      meta = 'КЛИМАТ · ПНЕВМАТИКА · ПРЕДПУСКОВОЙ ПОДОГРЕВ';
-      duration = '3 — 4 часа';
-      bay = '1 сквозной пост';
-      checklist = [
-        'Диагностика, чистка и запуск автономного отопителя Webasto / Eberspächer',
-        'Проверка давления, герметичности и производительности крышного кондиционера',
-        'Замена патрона осушителя и удаление конденсата из ресиверов пневмосистемы',
-        'Тест АКБ под нагрузкой, проверка зарядки генератора и плотности антифриза',
-        'Ревизия уплотнителей и регулировка пневмоприводов пассажирских дверей'
-      ];
-      prep = '<strong>Что подготовить:</strong> марку установленного отопителя/кондиционера (если известна) и список замечаний от водителя по салону.';
-    }
-
-    consoleBadge.textContent = badge;
-    consoleTitle.textContent = title;
-    consoleMeta.textContent = meta;
-    consoleDuration.textContent = duration;
-    consoleBay.textContent = bay;
-    consoleChecklist.innerHTML = checklist
-      .map((item, idx) => `<li><span class="console-check-icon">0${idx + 1}</span><span>${item}</span></li>`)
-      .join('');
-    consolePrep.innerHTML = prep;
-  }
-
-  calcModeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      calcState.mode = btn.dataset.calcMode;
-      calcModeBtns.forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      sliderSingleWrap.style.display = calcState.mode === 'single' ? '' : 'none';
-      sliderFleetWrap.style.display = calcState.mode === 'fleet' ? '' : 'none';
-      updateCalculator();
-    });
-  });
-
-  calcBrandChips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      calcState.brand = chip.dataset.brand;
-      calcBrandDisplay.textContent = calcState.brand;
-      calcBrandChips.forEach(c => c.classList.toggle('is-active', c === chip));
-      updateCalculator();
-    });
-  });
-
-  mileageInput.addEventListener('input', () => {
-    calcState.mileage = Number(mileageInput.value);
-    mileageVal.textContent = `${formatNumber(calcState.mileage)} км`;
-    updateCalculator();
-  });
-
-  fleetInput.addEventListener('input', () => {
-    calcState.fleetCount = Number(fleetInput.value);
-    fleetVal.textContent = pluralBuses(calcState.fleetCount);
-    updateCalculator();
-  });
-
-  taskCards.forEach(card => {
-    card.addEventListener('click', () => {
-      calcState.task = card.dataset.task;
-      taskCards.forEach(c => c.classList.toggle('is-active', c === card));
-      updateCalculator();
-    });
-  });
-
-  calcSubmitBtn.addEventListener('click', () => {
-    const contextText = `${consoleBadge.textContent} — ${consoleTitle.textContent}`;
-    openBookingDrawer({
-      mode: calcState.mode,
-      brand: calcState.brand,
-      mileage: calcState.mode === 'single' ? `${formatNumber(calcState.mileage)} км` : '',
-      fleetCount: calcState.fleetCount,
-      context: contextText,
-      taskPrefill: `Интересует: ${consoleTitle.textContent} (${consoleBadge.textContent}).`
-    });
-  });
-
-  // Initial calculator render
-  updateCalculator();
-
-  /* ------------------------------------------------------------------------
-     5. FAQ ACCORDION
-     ------------------------------------------------------------------------ */
+  /* 3. FAQ Accordion */
   const faqItems = document.querySelectorAll('#faq-list .faq-item');
   faqItems.forEach(item => {
     const trigger = item.querySelector('.faq-trigger');
     const panel = item.querySelector('.faq-panel');
+    if (!trigger || !panel) return;
     trigger.addEventListener('click', () => {
       const wasOpen = item.classList.contains('is-open');
       faqItems.forEach(other => {
         other.classList.remove('is-open');
-        other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
-        other.querySelector('.faq-panel').style.maxHeight = null;
+        const ot = other.querySelector('.faq-trigger');
+        const op = other.querySelector('.faq-panel');
+        if (ot) ot.setAttribute('aria-expanded', 'false');
+        if (op) op.style.maxHeight = null;
       });
       if (!wasOpen) {
         item.classList.add('is-open');
@@ -447,13 +235,12 @@
     });
   });
 
-  /* ------------------------------------------------------------------------
-     6. COPY ADDRESS & TOAST
-     ------------------------------------------------------------------------ */
+  /* 4. Copy Address & Toast */
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
 
   function showToast(msg) {
+    if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add('is-visible');
     clearTimeout(toastTimer);
@@ -461,19 +248,19 @@
   }
 
   const copyAddressBtn = document.getElementById('copy-address-btn');
-  copyAddressBtn.addEventListener('click', async () => {
-    const addr = 'Ленинградское шоссе, 99 (ООО «ЛС-Сервис»)';
-    try {
-      await navigator.clipboard.writeText(addr);
-      showToast('Адрес скопирован: Ленинградское шоссе, 99');
-    } catch {
-      showToast('Адрес станции: Ленинградское шоссе, 99');
-    }
-  });
+  if (copyAddressBtn) {
+    copyAddressBtn.addEventListener('click', async () => {
+      const addr = 'Ленинградское шоссе, 99 (ООО «ЛС-Сервис»)';
+      try {
+        await navigator.clipboard.writeText(addr);
+        showToast('Адрес скопирован: Ленинградское шоссе, 99');
+      } catch {
+        showToast('Адрес станции: Ленинградское шоссе, 99');
+      }
+    });
+  }
 
-  /* ------------------------------------------------------------------------
-     7. SLIDE-OVER BOOKING DRAWER
-     ------------------------------------------------------------------------ */
+  /* 5. Slide-Over Booking Drawer */
   const drawer = document.getElementById('booking-drawer');
   const backdrop = document.getElementById('drawer-backdrop');
   const drawerClose = document.getElementById('drawer-close');
@@ -500,7 +287,6 @@
 
   let drawerMode = 'single';
 
-  // Default tomorrow date
   if (fDate) {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
@@ -514,41 +300,52 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });
-    singleFields.style.display = mode === 'single' ? '' : 'none';
-    fleetFields.style.display = mode === 'fleet' ? '' : 'none';
+    if (singleFields) singleFields.style.display = mode === 'single' ? '' : 'none';
+    if (fleetFields) fleetFields.style.display = mode === 'fleet' ? '' : 'none';
   }
 
   function openBookingDrawer(opts = {}) {
+    setMobileMenu(false);
     setDrawerMode(opts.mode || 'single');
 
-    bookingForm.style.display = '';
-    drawerSuccess.classList.remove('is-visible');
+    if (bookingForm) bookingForm.style.display = '';
+    if (drawerSuccess) drawerSuccess.classList.remove('is-visible');
 
-    if (opts.context) {
-      contextTextEl.textContent = opts.context;
-      contextPill.classList.add('is-visible');
-    } else {
-      contextPill.classList.remove('is-visible');
+    if (contextPill && contextTextEl) {
+      if (opts.context) {
+        contextTextEl.textContent = opts.context;
+        contextPill.classList.add('is-visible');
+      } else {
+        contextPill.classList.remove('is-visible');
+      }
     }
 
-    if (opts.brand) fModel.value = opts.brand;
-    if (opts.mileage) fMileage.value = opts.mileage;
-    if (opts.fleetCount) fFleetSize.value = opts.fleetCount;
-    if (opts.taskPrefill) fTask.value = opts.taskPrefill;
+    if (opts.brand && fModel) fModel.value = opts.brand;
+    if (opts.mileage && fMileage) fMileage.value = opts.mileage;
+    if (opts.fleetCount && fFleetSize) fFleetSize.value = opts.fleetCount;
+    if (opts.taskPrefill && fTask) fTask.value = opts.taskPrefill;
 
-    drawer.classList.add('is-open');
-    backdrop.classList.add('is-open');
-    drawer.setAttribute('aria-hidden', 'false');
-    backdrop.setAttribute('aria-hidden', 'false');
+    if (drawer) {
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+    if (backdrop) {
+      backdrop.classList.add('is-open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
     document.body.classList.add('drawer-open');
-    setTimeout(() => fModel.focus(), 260);
+    setTimeout(() => { if (fModel) fModel.focus(); }, 220);
   }
 
   function closeBookingDrawer() {
-    drawer.classList.remove('is-open');
-    backdrop.classList.remove('is-open');
-    drawer.setAttribute('aria-hidden', 'true');
-    backdrop.setAttribute('aria-hidden', 'true');
+    if (drawer) {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    if (backdrop) {
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
     document.body.classList.remove('drawer-open');
   }
 
@@ -566,51 +363,25 @@
     btn.addEventListener('click', () => setDrawerMode(btn.dataset.drawerMode));
   });
 
-  drawerClose.addEventListener('click', closeBookingDrawer);
-  backdrop.addEventListener('click', closeBookingDrawer);
-  closeAfterSuccessBtn.addEventListener('click', closeBookingDrawer);
+  if (drawerClose) drawerClose.addEventListener('click', closeBookingDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeBookingDrawer);
+  if (closeAfterSuccessBtn) closeAfterSuccessBtn.addEventListener('click', closeBookingDrawer);
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+    if (e.key === 'Escape') {
       closeBookingDrawer();
+      setMobileMenu(false);
     }
   });
 
-  newBookingBtn.addEventListener('click', () => {
-    bookingForm.reset();
-    contextPill.classList.remove('is-visible');
-    bookingForm.style.display = '';
-    drawerSuccess.classList.remove('is-visible');
-  });
-
-  bookingForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!fModel.value.trim() || !fName.value.trim() || !fPhone.value.trim()) {
-      showToast('Заполните марку техники, контактное лицо и телефон');
-      if (!fModel.value.trim()) fModel.focus();
-      else if (!fName.value.trim()) fName.focus();
-      else fPhone.focus();
-      return;
-    }
-
-    const randomNum = Math.floor(1000 + Math.random() * 8999);
-    const ticket = `LS-26-${randomNum}`;
-    ticketIdEl.textContent = ticket;
-
-    const modeLabel = drawerMode === 'fleet'
-      ? `Автопарк (${fFleetSize.value || '2+'} ед.)`
-      : `Один автобус${fMileage.value ? ' · ' + fMileage.value : ''}`;
-
-    ticketSummaryEl.innerHTML = `
-      <strong>Техника:</strong> ${escapeHtml(fModel.value.trim())} (${modeLabel})<br>
-      <strong>Контакт:</strong> ${escapeHtml(fName.value.trim())} · ${escapeHtml(fPhone.value.trim())}<br>
-      <strong>Задача:</strong> ${escapeHtml(fTask.value.trim() || 'Уточнить при звонке мастера')}
-    `;
-
-    bookingForm.style.display = 'none';
-    drawerSuccess.classList.add('is-visible');
-    showToast(`Заявка ${ticket} успешно отправлена`);
-  });
+  if (newBookingBtn && bookingForm && drawerSuccess) {
+    newBookingBtn.addEventListener('click', () => {
+      bookingForm.reset();
+      if (contextPill) contextPill.classList.remove('is-visible');
+      bookingForm.style.display = '';
+      drawerSuccess.classList.remove('is-visible');
+    });
+  }
 
   function escapeHtml(str) {
     return str
@@ -618,5 +389,37 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!fModel.value.trim() || !fName.value.trim() || !fPhone.value.trim()) {
+        showToast('Заполните марку техники, контактное лицо и телефон');
+        if (!fModel.value.trim()) fModel.focus();
+        else if (!fName.value.trim()) fName.focus();
+        else fPhone.focus();
+        return;
+      }
+
+      const ticket = `LS-26-${Math.floor(1000 + Math.random() * 8999)}`;
+      if (ticketIdEl) ticketIdEl.textContent = ticket;
+
+      const modeLabel = drawerMode === 'fleet'
+        ? `Автопарк (${fFleetSize.value || '3+'} ед.)`
+        : `Одна единица${fMileage.value ? ' · ' + fMileage.value : ''}`;
+
+      if (ticketSummaryEl) {
+        ticketSummaryEl.innerHTML = `
+          <strong>Техника:</strong> ${escapeHtml(fModel.value.trim())} (${escapeHtml(modeLabel)})<br>
+          <strong>Контакт:</strong> ${escapeHtml(fName.value.trim())} · ${escapeHtml(fPhone.value.trim())}<br>
+          <strong>Задача:</strong> ${escapeHtml(fTask.value.trim() || 'Уточнить при звонке мастера')}
+        `;
+      }
+
+      bookingForm.style.display = 'none';
+      if (drawerSuccess) drawerSuccess.classList.add('is-visible');
+      showToast(`Заявка ${ticket} сформирована`);
+    });
   }
 })();
