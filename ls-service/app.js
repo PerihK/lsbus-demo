@@ -21,7 +21,12 @@
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 20);
   }, { passive: true });
 
-  const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const sections = navLinks
+    .map(l => {
+      const href = l.getAttribute('href') || '';
+      return href.startsWith('#') && href.length > 1 ? document.querySelector(href) : null;
+    })
+    .filter(Boolean);
   if ('IntersectionObserver' in window && sections.length) {
     const navObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -834,8 +839,34 @@
       .replace(/"/g, '&quot;');
   }
 
+  function trackServiceGoal(goalName) {
+    try {
+      const cfg = window.lsServiceConfig || {};
+      if (cfg.metricaId && typeof window.ym === 'function') {
+        window.ym(Number(cfg.metricaId), 'reachGoal', goalName);
+      }
+      if (typeof window.lsServiceAnalytics === 'function') {
+        window.lsServiceAnalytics(goalName);
+      }
+    } catch (_) {
+      /* ignore analytics errors */
+    }
+  }
+
+  document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+    link.addEventListener('click', () => trackServiceGoal('service_contact_phone'));
+  });
+
   if (bookingForm) {
-    bookingForm.addEventListener('submit', (e) => {
+    const submitBtn = bookingForm.querySelector('button[type="submit"]');
+    const formHintEl = bookingForm.querySelector('.form-hint');
+    const cfg = window.lsServiceConfig || {};
+
+    if (cfg.orderEndpoint && formHintEl) {
+      formHintEl.innerHTML = 'Нажимая кнопку, вы соглашаетесь с <a href="' + (cfg.basePath || '') + 'politika-konfidencialnosti/" style="text-decoration:underline;">политикой обработки персональных данных</a>. Заявка сразу поступает мастеру-приёмщику.';
+    }
+
+    bookingForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!fModel.value.trim() || !fName.value.trim() || !fPhone.value.trim()) {
         showToast('Заполните марку техники, контактное лицо и телефон');
@@ -845,24 +876,73 @@
         return;
       }
 
-      const ticket = `LS-26-${Math.floor(1000 + Math.random() * 8999)}`;
+      const hpInput = bookingForm.querySelector('input[name="website"]');
+      const payload = {
+        mode: drawerMode,
+        model: fModel.value.trim(),
+        mileage: fMileage ? fMileage.value.trim() : '',
+        visit_date: fDate ? fDate.value : '',
+        fleet_size: fFleetSize ? fFleetSize.value : '',
+        context: contextText ? contextText.textContent.trim() : '',
+        task: fTask ? fTask.value.trim() : '',
+        name: fName.value.trim(),
+        phone: fPhone.value.trim(),
+        page_url: window.location.pathname,
+        website: hpInput ? hpInput.value : ''
+      };
+
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      let ticket = `LS-26-${Math.floor(1000 + Math.random() * 8999)}`;
+
+      if (cfg.orderEndpoint) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Отправляем заявку...';
+        }
+        try {
+          const resp = await fetch(cfg.orderEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || 'Не удалось отправить заявку. Позвоните по номеру +7 (812) 329-0-329.');
+          }
+          ticket = data.ticket_id || ticket;
+          trackServiceGoal('service_booking_success');
+        } catch (err) {
+          showToast(err.message || 'Ошибка отправки. Попробуйте ещё раз или позвоните.');
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+          }
+          return;
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+          }
+        }
+      }
+
       if (ticketIdEl) ticketIdEl.textContent = ticket;
 
       const modeLabel = drawerMode === 'fleet'
-        ? `Автопарк (${fFleetSize.value || '3+'} ед.)`
-        : `Одна единица${fMileage.value ? ' · ' + fMileage.value : ''}`;
+        ? `Автопарк (${payload.fleet_size || '3+'} ед.)`
+        : `Одна единица${payload.mileage ? ' · ' + payload.mileage : ''}`;
 
       if (ticketSummaryEl) {
         ticketSummaryEl.innerHTML = `
-          <strong>Техника:</strong> ${escapeHtml(fModel.value.trim())} (${escapeHtml(modeLabel)})<br>
-          <strong>Контакт:</strong> ${escapeHtml(fName.value.trim())} · ${escapeHtml(fPhone.value.trim())}<br>
-          <strong>Задача:</strong> ${escapeHtml(fTask.value.trim() || 'Уточнить при звонке мастера')}
+          <strong>Техника:</strong> ${escapeHtml(payload.model)} (${escapeHtml(modeLabel)})<br>
+          <strong>Контакт:</strong> ${escapeHtml(payload.name)} · ${escapeHtml(payload.phone)}<br>
+          <strong>Задача:</strong> ${escapeHtml(payload.task || 'Уточнить при звонке мастера')}
         `;
       }
 
       bookingForm.style.display = 'none';
       if (drawerSuccess) drawerSuccess.classList.add('is-visible');
-      showToast(`Заявка ${ticket} сформирована`);
+      showToast(cfg.orderEndpoint ? `Заявка ${ticket} принята в работу` : `Заявка ${ticket} сформирована`);
     });
   }
 })();
