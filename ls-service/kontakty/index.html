@@ -116,7 +116,7 @@
 }
   </script>
 </head>
-<body id="top">
+<body id="top" data-city="Санкт-Петербург">
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="../" class="brand-lockup" aria-label="LS service — на главную">
@@ -127,6 +127,11 @@
           Санкт-Петербург · ЛО
         </span>
       </a>
+
+      <div class="city-switcher" role="group" aria-label="Выбор города">
+        <a href="../" class="city-pill is-active" aria-current="true">СПб</a>
+        <a href="../kingisepp/" class="city-pill">Кингисепп</a>
+      </div>
 
       <nav class="main-nav" aria-label="Основная навигация">
         <a href="../uslugi/" class="nav-link">Услуги</a>
@@ -159,6 +164,10 @@
   </header>
 
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-city-bar" role="group" aria-label="Выбор города">
+      <a href="../" class="city-pill is-active">Санкт-Петербург</a>
+      <a href="../kingisepp/" class="city-pill">Кингисепп</a>
+    </div>
     <nav class="mobile-nav-list" aria-label="Мобильное меню">
       <a href="../uslugi/" class="mobile-nav-link">Услуги <span>01</span></a>
       <a href="../uslugi/planovoe-to/" class="mobile-nav-link">Плановое ТО <span>02</span></a>
@@ -255,10 +264,11 @@
         </div>
 
         <div>
-          <h4 class="footer-col-title">О станции</h4>
+          <h4 class="footer-col-title">О станции и филиалы</h4>
           <ul class="footer-links">
             <li><a href="../avtoparkam/">Обслуживание автопарков (B2B)</a></li>
             <li><a href="../remzona/">Ремзона и стандарты работы</a></li>
+            <li><a href="../kingisepp/">Филиал в Кингисеппе</a></li>
             <li><a href="../kontakty/">Контакты и схема въезда</a></li>
             <li><a href="../karta-sayta/">Карта сайта</a></li>
           </ul>

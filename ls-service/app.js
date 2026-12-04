@@ -877,7 +877,9 @@
       }
 
       const hpInput = bookingForm.querySelector('input[name="website"]');
+      const activeCity = document.body.dataset.city || 'Санкт-Петербург';
       const payload = {
+        city: activeCity,
         mode: drawerMode,
         model: fModel.value.trim(),
         mileage: fMileage ? fMileage.value.trim() : '',
@@ -934,6 +936,7 @@
 
       if (ticketSummaryEl) {
         ticketSummaryEl.innerHTML = `
+          <strong>Филиал:</strong> ${escapeHtml(payload.city)}<br>
           <strong>Техника:</strong> ${escapeHtml(payload.model)} (${escapeHtml(modeLabel)})<br>
           <strong>Контакт:</strong> ${escapeHtml(payload.name)} · ${escapeHtml(payload.phone)}<br>
           <strong>Задача:</strong> ${escapeHtml(payload.task || 'Уточнить при звонке мастера')}

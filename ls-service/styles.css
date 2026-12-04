@@ -2295,3 +2295,73 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   CITY SWITCHER (Санкт-Петербург / Кингисепп)
+   ========================================================================== */
+.city-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.city-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.city-pill:hover {
+  color: var(--navy);
+}
+
+.city-pill.is-active {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.mobile-city-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.mobile-city-bar .city-pill {
+  flex: 1;
+  text-align: center;
+  padding: 10px 12px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--tint);
+}
+
+.mobile-city-bar .city-pill.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+@media (max-width: 1180px) {
+  .brand-divider,
+  .brand-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .header-inner .city-switcher {
+    display: none;
+  }
+}
