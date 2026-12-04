@@ -90,6 +90,51 @@
       "publisher": {
         "@id": "https://perihk.github.io/lsbus-demo/ls-service/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что нужно подготовить для записи в сервис?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Достаточно марки и модели автобуса, ориентировочного пробега и краткого описания задачи. Если на приборной панели есть код ошибки или заключение прошлой диагностики — добавьте их в заявку, это сэкономит до 40 минут при приёмке."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Когда будет понятна точная стоимость и сроки?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "По плановому ТО и типовым операциям предварительную оценку называем сразу по заявке. Если причина неисправности неясна, сначала выполняем инструментальную диагностику, после чего отправляем дефектовку с фото/видео и фиксируем смету до начала ремонта."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли поставить на обслуживание сразу весь автопарк?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Выберите «Корпоративный парк» в конфигураторе выше или в форме записи, укажите количество машин и модели. Подпишем договор (безнал с НДС / без НДС и ЭДО) и составим поочерёдный график ТО без простоя колонны."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как обстоят дела с запчастями — можно со своими или через склад?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ходовые фильтры, масла, ремни, тормозные накладки и элементы пневматики для Yutong, Higer, Mercedes-Benz, ZF и WABCO держим в наличии или доставляем в день согласования. Возможна установка деталей заказчика при их соответствии спецификации узла."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли приехать без предварительной записи?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Перед выездом обязательно свяжитесь с мастером-приёмщиком: мы подтвердим наличие свободного поста, пропуск на территорию и точную точку въезда по адресу Ленинградское шоссе, 99. При аварийной остановке стараемся принять машину в приоритетном окне."
+          }
+        }
+      ]
     }
   ]
 }
@@ -163,13 +208,13 @@
           <div class="hero-copy">
             <div class="hero-kicker">
               <span class="live-dot live-dot--red" aria-hidden="true"></span>
-              ООО «ЛС-Сервис» · Ленинградское шоссе, 99 · Санкт-Петербург
+              <span data-ls-slot="home.kicker">ООО «ЛС-Сервис» · Ленинградское шоссе, 99 · Санкт-Петербург</span>
             </div>
-            <h1 class="hero-title">
+            <h1 class="hero-title" data-ls-slot="home.h1">
               Автобус должен<br>
               работать <span class="hero-title-accent">на линии.</span>
             </h1>
-            <p class="hero-lead">
+            <p class="hero-lead" data-ls-slot="home.lead">
               Профильная инженерная станция ТО, дилерской компьютерной диагностики и агрегатного ремонта туристических, коммерческих и корпоративных автобусов. Обслуживаем по стандартам собственного автопарка LSBUS.
             </p>
             <div class="hero-ctas">
@@ -248,7 +293,7 @@
               src="assets/real-fleet-lineup.jpg"
               alt="Автопарк туристических автобусов и микроавтобусов LSBUS"
               class="hero-photo"
-              id="hero-photo"
+              id="hero-photo" data-ls-img="home_hero"
               width="1800"
               height="1200"
               fetchpriority="high"
@@ -771,7 +816,7 @@
             </p>
 
             <div class="fleet-photo-card">
-              <img src="assets/real-black-fleet.jpg" alt="Колонна представительского и коммерческого транспорта LSBUS" loading="lazy">
+              <img src="assets/real-black-fleet.jpg" data-ls-img="home_fleet" alt="Колонна представительского и коммерческого транспорта LSBUS" loading="lazy">
             </div>
 
             <div class="fleet-cta-row">
@@ -933,11 +978,11 @@
             <div class="faq-list" id="faq-list">
               <div class="faq-item is-open">
                 <button type="button" class="faq-trigger" aria-expanded="true">
-                  <span>Что нужно подготовить для записи в сервис?</span>
+                  <span data-ls-slot="home.faq1.q">Что нужно подготовить для записи в сервис?</span>
                   <span class="faq-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="faq-panel" style="max-height:240px;">
-                  <div class="faq-panel-inner">
+                  <div class="faq-panel-inner" data-ls-slot="home.faq1.a">
                     Достаточно марки и модели автобуса, ориентировочного пробега и краткого описания задачи. Если на приборной панели есть код ошибки или заключение прошлой диагностики — добавьте их в заявку, это сэкономит до 40 минут при приёмке.
                   </div>
                 </div>
@@ -945,11 +990,11 @@
 
               <div class="faq-item">
                 <button type="button" class="faq-trigger" aria-expanded="false">
-                  <span>Когда будет понятна точная стоимость и сроки?</span>
+                  <span data-ls-slot="home.faq2.q">Когда будет понятна точная стоимость и сроки?</span>
                   <span class="faq-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="faq-panel">
-                  <div class="faq-panel-inner">
+                  <div class="faq-panel-inner" data-ls-slot="home.faq2.a">
                     По плановому ТО и типовым операциям предварительную оценку называем сразу по заявке. Если причина неисправности неясна, сначала выполняем инструментальную диагностику, после чего отправляем дефектовку с фото/видео и фиксируем смету до начала ремонта.
                   </div>
                 </div>
@@ -957,11 +1002,11 @@
 
               <div class="faq-item">
                 <button type="button" class="faq-trigger" aria-expanded="false">
-                  <span>Можно ли поставить на обслуживание сразу весь автопарк?</span>
+                  <span data-ls-slot="home.faq3.q">Можно ли поставить на обслуживание сразу весь автопарк?</span>
                   <span class="faq-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="faq-panel">
-                  <div class="faq-panel-inner">
+                  <div class="faq-panel-inner" data-ls-slot="home.faq3.a">
                     Да. Выберите «Корпоративный парк» в конфигураторе выше или в форме записи, укажите количество машин и модели. Подпишем договор (безнал с НДС / без НДС и ЭДО) и составим поочерёдный график ТО без простоя колонны.
                   </div>
                 </div>
@@ -969,11 +1014,11 @@
 
               <div class="faq-item">
                 <button type="button" class="faq-trigger" aria-expanded="false">
-                  <span>Как обстоят дела с запчастями — можно со своими или через склад?</span>
+                  <span data-ls-slot="home.faq4.q">Как обстоят дела с запчастями — можно со своими или через склад?</span>
                   <span class="faq-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="faq-panel">
-                  <div class="faq-panel-inner">
+                  <div class="faq-panel-inner" data-ls-slot="home.faq4.a">
                     Ходовые фильтры, масла, ремни, тормозные накладки и элементы пневматики для Yutong, Higer, Mercedes-Benz, ZF и WABCO держим в наличии или доставляем в день согласования. Возможна установка деталей заказчика при их соответствии спецификации узла.
                   </div>
                 </div>
@@ -981,11 +1026,11 @@
 
               <div class="faq-item">
                 <button type="button" class="faq-trigger" aria-expanded="false">
-                  <span>Можно ли приехать без предварительной записи?</span>
+                  <span data-ls-slot="home.faq5.q">Можно ли приехать без предварительной записи?</span>
                   <span class="faq-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="faq-panel">
-                  <div class="faq-panel-inner">
+                  <div class="faq-panel-inner" data-ls-slot="home.faq5.a">
                     Перед выездом обязательно свяжитесь с мастером-приёмщиком: мы подтвердим наличие свободного поста, пропуск на территорию и точную точку въезда по адресу Ленинградское шоссе, 99. При аварийной остановке стараемся принять машину в приоритетном окне.
                   </div>
                 </div>
