@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#101314">
+  <title>LS service Кингисепп — Профильный сервис и ремонт автобусов (единый стиль с LSBUS)</title>
+  <meta name="description" content="ООО «ЛС-Сервис» в Кингисеппе и районе Усть-Луги: плановое ТО, компьютерная диагностика, агрегатный ремонт и обслуживание автопарков без перегона в Санкт-Петербург.">
+  <link rel="canonical" href="https://perihk.github.io/lsbus-demo/ls-service/cinema/kingisepp/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LS service Кингисепп — Профильный сервис и ремонт автобусов (единый стиль с LSBUS)">
+  <meta property="og:description" content="ООО «ЛС-Сервис» в Кингисеппе и районе Усть-Луги: плановое ТО, компьютерная диагностика, агрегатный ремонт и обслуживание автопарков без перегона в Санкт-Петербург.">
+  <meta property="og:image" content="https://perihk.github.io/lsbus-demo/ls-service/cinema/../assets/real-fleet-lineup.jpg">
+  <link rel="icon" type="image/png" href="../../assets/ls-service-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../cinema-service.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "LS service — Кингисепп (ООО «ЛС-Сервис»)",
+  "url": "https://perihk.github.io/lsbus-demo/ls-service/cinema/kingisepp/",
+  "telephone": "+7-812-329-03-29",
+  "image": "https://perihk.github.io/lsbus-demo/ls-service/cinema/../assets/real-fleet-lineup.jpg",
+  "areaServed": [
+    "Кингисепп",
+    "Ленинградская область"
+  ],
+  "sameAs": [
+    "https://lsbus.spb.ru/"
+  ]
+}
+  </script>
+</head>
+<body id="top" data-city="Кингисепп" data-asset-prefix="../../assets/">
+
+  <!-- Floating Cinema Header (Mirrors lsbus.spb.ru) -->
+  <header class="cinema-header" id="cinema-header">
+    <div class="shell header-row">
+      <a href="./" class="brand-mark" aria-label="LS service — на главную">
+        <span class="brand-square" aria-hidden="true">LS</span>
+        <span class="brand-wording">
+          <strong>LS SERVICE</strong>
+          <span>Кингисепп · Усть-Луга</span>
+        </span>
+      </a>
+
+      <div class="city-toggle" role="group" aria-label="Выбор города">
+        <a href="../" class="">СПб</a>
+        <a href="./" class="is-active">Кингисепп</a>
+      </div>
+
+      <nav class="cinema-nav" aria-label="Основная навигация">
+        <a href="#configurator">Конфигуратор</a>
+        <a href="#showroom">Услуги</a>
+        <a href="#protocol">Протокол</a>
+        <a href="#b2b">Автопаркам</a>
+        <a href="#locations">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:+78123290329" class="header-tel">+7 (812) 329-0-329</a>
+        <button type="button" class="btn btn-red" data-open-booking data-booking-mode="single">Записаться</button>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Cinema Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="city-toggle" style="width:100%;display:grid;grid-template-columns:1fr 1fr;text-align:center;">
+        <a href="../" class="" style="padding:10px;">Санкт-Петербург</a>
+        <a href="./" class="is-active" style="padding:10px;">Кингисепп</a>
+      </div>
+      <nav class="mobile-links" aria-label="Мобильное меню">
+        <a href="#configurator">Конфигуратор визита <span>01</span></a>
+        <a href="#showroom">Диагностика и услуги <span>02</span></a>
+        <a href="#protocol">Как проходит визит <span>03</span></a>
+        <a href="#b2b">Для автопарков (B2B) <span>04</span></a>
+        <a href="#locations">2 города и FAQ <span>05</span></a>
+      </nav>
+    </div>
+    <div>
+      <p class="overline" style="margin-bottom:14px;">Кингисепп · Усть-Луга · +7 (812) 329-0-329</p>
+      <button type="button" class="btn btn-red btn-full" data-open-booking data-booking-mode="single">Записаться в бокс →</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- SECTION 01: FULL-BLEED CINEMA HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="../../assets/real-fleet-lineup.jpg" alt="" class="hero-slide is-active">
+        <img src="../../assets/real-yutong-side.jpg" alt="" class="hero-slide">
+        <img src="../../assets/real-sprinter-907.jpg" alt="" class="hero-slide">
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="shell hero-content">
+        <p class="hero-eyebrow">ФИЛИАЛ ООО «ЛС‑СЕРВИС» · КИНГИСЕПП · ПОРТ УСТЬ-ЛУГА</p>
+        <h1 class="hero-title" id="hero-title">
+          Кингисепп.
+          <em>Сервис без перегона.</em>
+        </h1>
+        <p class="hero-lead">Плановое ТО, компьютерная диагностика и ремонт туристических, вахтовых и корпоративных автобусов прямо в Кингисеппском районе. Единые инженерные стандарты группы компаний LS.</p>
+
+        <div class="hero-lower">
+          <div class="scene-selector" role="group" aria-label="Сцена автопарка">
+            <button type="button" class="scene-btn" aria-pressed="true">
+              <span><strong>01</strong> Общий парк</span><i></i>
+            </button>
+            <button type="button" class="scene-btn" aria-pressed="false">
+              <span><strong>02</strong> Туристический класс</span><i></i>
+            </button>
+            <button type="button" class="scene-btn" aria-pressed="false">
+              <span><strong>03</strong> Коммерческий парк</span><i></i>
+            </button>
+          </div>
+
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-red" data-open-booking data-booking-mode="single">Записаться в бокс →</button>
+            <a href="#configurator" class="btn btn-ghost-dark">Собрать план визита</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-strip">
+        <div class="shell hero-bottom-inner">
+          <a href="#configurator" class="underlined">Спланировать визит ↓</a>
+          <span class="live-pill">Приёмка 08:00–21:00</span>
+          <span>Кингисепп · Усть-Луга · Приёмка 08:00–21:00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: WARM PAPER — 3-STEP CONFIGURATOR + OBSIDIAN DOSSIER -->
+    <section class="section-paper" id="configurator" aria-labelledby="cfg-heading">
+      <div class="shell">
+        <div class="section-head-split">
+          <div>
+            <span class="overline">01 // ПЛАНИРОВАНИЕ ПОСТАНОВКИ В БОКС</span>
+            <h2 class="editorial-h2" id="cfg-heading">Подготовка визита.<br><em>Точный расчёт до заезда.</em></h2>
+          </div>
+          <p class="section-head-note">
+            Выберите класс техники, задачу и приоритет — система сразу соберёт техническое досье с типом поста и списком того, что ускорит приёмку.
+          </p>
+        </div>
+
+        <div class="cfg-grid">
+          <div class="cfg-steps">
+            <div>
+              <div class="cfg-block-label"><span>ШАГ 01 · КЛАСС ТЕХНИКИ</span><span>4 КАТЕГОРИИ</span></div>
+              <div class="cfg-options-2">
+                <button type="button" class="cfg-card is-selected" data-cfg-cls="bus">
+                  <span class="cfg-card-code">V-01</span>
+                  <strong>Туристический автобус</strong>
+                  <small>Yutong 6128 / 6122, Higer V12 PRO</small>
+                </button>
+                <button type="button" class="cfg-card" data-cfg-cls="mini">
+                  <span class="cfg-card-code">V-02</span>
+                  <strong>Микроавтобус / Коммерческий</strong>
+                  <small>Mercedes Sprinter 907, Iveco Daily</small>
+                </button>
+                <button type="button" class="cfg-card" data-cfg-cls="vip">
+                  <span class="cfg-card-code">V-03</span>
+                  <strong>Бизнес-вэн / Представительский</strong>
+                  <small>Mercedes-Benz V-Class, Maybach</small>
+                </button>
+                <button type="button" class="cfg-card" data-cfg-cls="fleet">
+                  <span class="cfg-card-code">V-04</span>
+                  <strong>Корпоративный парк (3+ ед.)</strong>
+                  <small>Сопровождение по договору</small>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="cfg-block-label"><span>ШАГ 02 · ЗАДАЧА ОБРАЩЕНИЯ</span><span>ПРОФИЛЬ РАБОТ</span></div>
+              <div class="cfg-options-2">
+                <button type="button" class="cfg-card is-selected" data-cfg-task="to">
+                  <span class="cfg-card-code">LS-01</span>
+                  <strong>Плановое ТО</strong>
+                  <small>ТО-1 / ТО-2 / сезонная подготовка</small>
+                </button>
+                <button type="button" class="cfg-card" data-cfg-task="diag">
+                  <span class="cfg-card-code">LS-02</span>
+                  <strong>Диагностика / Симптомы</strong>
+                  <small>Сканеры ДВС, КПП, EBS, электрика</small>
+                </button>
+                <button type="button" class="cfg-card" data-cfg-task="repair">
+                  <span class="cfg-card-code">LS-03</span>
+                  <strong>Ремонт узла / Агрегата</strong>
+                  <small>Двигатель, КПП, ходовая, пневматика</small>
+                </button>
+                <button type="button" class="cfg-card" data-cfg-task="b2b">
+                  <span class="cfg-card-code">LS-04</span>
+                  <strong>Договор на автопарк</strong>
+                  <small>СПб и Кингисепп · ЭДО</small>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="cfg-block-label"><span>ШАГ 03 · ПРИОРИТЕТ И ПРОБЕГ</span><span>СРОЧНОСТЬ</span></div>
+              <div class="cfg-options-3" style="margin-bottom:14px;">
+                <button type="button" class="cfg-card is-selected" data-cfg-prio="plan">
+                  <span class="cfg-card-code">P-01</span>
+                  <strong>Планово</strong>
+                  <small>В график рейсов</small>
+                </button>
+                <button type="button" class="cfg-card" data-cfg-prio="near">
+                  <span class="cfg-card-code">P-02</span>
+                  <strong>Ближайшее</strong>
+                  <small>Свободное окно</small>
+                </button>
+                <button type="button" class="cfg-card" data-cfg-prio="urgent">
+                  <span class="cfg-card-code">P-03</span>
+                  <strong>Срочно</strong>
+                  <small>Снята с линии</small>
+                </button>
+              </div>
+
+              <div class="cfg-slider-box">
+                <div class="cfg-slider-head">
+                  <span class="overline" style="color:var(--muted);">ОРИЕНТИРОВОЧНЫЙ ПРОБЕГ</span>
+                  <span class="cfg-slider-val" id="cfg-mileage-val">120 000 км</span>
+                </div>
+                <input type="range" id="cfg-mileage" class="cfg-slider" min="20" max="600" step="10" value="120" aria-label="Ориентировочный пробег">
+                <div class="cfg-addons">
+                  <button type="button" class="addon-chip" data-cfg-addon="Компьютерный тест EBS/ABS">+ Тест EBS/ABS</button>
+                  <button type="button" class="addon-chip" data-cfg-addon="Проверка климат-системы">+ Климат-система</button>
+                  <button type="button" class="addon-chip" data-cfg-addon="Осмотр пневмоподвески">+ Пневмоподвеска</button>
+                  <button type="button" class="addon-chip" data-cfg-addon="Нужен фотоотчёт">+ Фотоотчёт дефектовки</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="dossier-card" aria-live="polite">
+            <div class="dossier-media">
+              <img src="../../assets/real-yutong-side.jpg" alt="Техническое досье выбранной техники" id="dossier-img">
+              <div class="dossier-badge">
+                <span>ТЕХНИЧЕСКОЕ ДОСЬЕ</span>
+                <span id="dossier-spec">SPEC // V-01 · LS-01 · P-01</span>
+              </div>
+            </div>
+            <div class="dossier-body">
+              <h3 class="dossier-title" id="dossier-title">Плановое ТО · Туристический автобус</h3>
+              <p class="dossier-desc" id="dossier-desc"></p>
+              <div class="dossier-meta-grid">
+                <div>
+                  <span>Пост / Бокс</span>
+                  <strong id="dossier-bay">Крупногабаритный пост</strong>
+                </div>
+                <div>
+                  <span>Режим приёмки</span>
+                  <strong id="dossier-prio">Планово по графику</strong>
+                </div>
+              </div>
+              <ul class="dossier-checklist" id="dossier-list"></ul>
+              <button type="button" class="btn btn-paper btn-full" id="dossier-cta">Передать спецификацию в запись →</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: DARK CINEMA PROLOGUE -->
+    <section class="section-night" aria-label="Стандарты группы компаний LS">
+      <div class="shell prologue-grid">
+        <div>
+          <span class="overline">02 // ЕДИНЫЙ СТАНДАРТ ГРУППЫ LS</span>
+          <p class="prologue-quote" style="margin-top:16px;">
+            Мы сами эксплуатируем туристические автобусы <em>LSBUS</em> каждый день — поэтому знаем цену часа простоя и делаем ремонт с первого раза.
+          </p>
+        </div>
+        <div class="prologue-stats">
+          <div class="stat-row">
+            <strong>12–13 м</strong>
+            <span>Крупногабаритные посты и удобный подъезд под туристические автобусы</span>
+          </div>
+          <div class="stat-row">
+            <strong>2 города</strong>
+            <span>Приёмка в Санкт-Петербурге и филиал в Кингисеппе (район Усть-Луги)</span>
+          </div>
+          <div class="stat-row">
+            <strong>08–21</strong>
+            <span>Ежедневная приёмка, прозрачная дефектовка и согласование сметы</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: DARK CINEMA SHOWROOM (Services) -->
+    <section class="section-night" id="showroom" style="padding-top:0;" aria-labelledby="showroom-heading">
+      <div class="shell">
+        <div class="section-head-split">
+          <div>
+            <span class="overline">03 // НАПРАВЛЕНИЯ И ДИАГНОСТИКА</span>
+            <h2 class="editorial-h2" id="showroom-heading">Что мы делаем.<br><em>По узлам и задачам.</em></h2>
+          </div>
+          <p class="section-head-note">
+            Выберите направление слева — покажем реальный состав работ и передадим выбранную задачу прямо в форму записи.
+          </p>
+        </div>
+
+        <div class="showroom-grid">
+          <div class="showroom-list" role="tablist" aria-label="Направления сервиса">
+            <button type="button" class="showroom-tab is-active" data-service-key="to">
+              <span class="showroom-tab-title">Плановое ТО-1 / ТО-2</span>
+              <span class="showroom-tab-num">01</span>
+            </button>
+            <button type="button" class="showroom-tab" data-service-key="diag">
+              <span class="showroom-tab-title">Компьютерная диагностика</span>
+              <span class="showroom-tab-num">02</span>
+            </button>
+            <button type="button" class="showroom-tab" data-service-key="engine">
+              <span class="showroom-tab-title">Двигатели, КПП и сцепление</span>
+              <span class="showroom-tab-num">03</span>
+            </button>
+            <button type="button" class="showroom-tab" data-service-key="air">
+              <span class="showroom-tab-title">Ходовая, тормоза и пневматика</span>
+              <span class="showroom-tab-num">04</span>
+            </button>
+            <button type="button" class="showroom-tab" data-service-key="b2b">
+              <span class="showroom-tab-title">Обслуживание автопарков</span>
+              <span class="showroom-tab-num">05</span>
+            </button>
+          </div>
+
+          <article class="showroom-stage" aria-live="polite">
+            <div class="showroom-photo">
+              <img src="../../assets/real-yutong-side.jpg" alt="Направление работ LS service" id="showroom-img">
+            </div>
+            <div class="showroom-content">
+              <span class="overline" id="showroom-kicker" style="color:var(--red);">01 // РЕГЛАМЕНТ</span>
+              <h3 id="showroom-title">Плановое ТО-1, ТО-2 и сезонная подготовка</h3>
+              <p id="showroom-desc">Полный цикл регламентного обслуживания туристических и вахтовых автобусов с контролем тормозов, пневматики и рабочих жидкостей.</p>
+              <ul class="showroom-bullets" id="showroom-bullets">
+                <li>Замена масел и всех фильтров</li>
+                <li>Осмотр тормозной системы и колодок</li>
+                <li>Проверка пневмомагистралей и осушителя</li>
+                <li>Подготовка климата к зиме и лету</li>
+              </ul>
+              <button type="button" class="btn btn-red" id="showroom-cta" data-open-booking data-booking-context="Плановое ТО-1, ТО-2 и сезонная подготовка">
+                Записаться по этому направлению →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: WARM PAPER — 4-STAGE PROTOCOL + B2B -->
+    <section class="section-paper" id="protocol" aria-labelledby="proto-heading">
+      <div class="shell">
+        <div class="section-head-split">
+          <div>
+            <span class="overline">04 // КАК ПРОХОДИТ ВИЗИТ</span>
+            <h2 class="editorial-h2" id="proto-heading">Четыре этапа.<br><em>Без сюрпризов в счёте.</em></h2>
+          </div>
+          <p class="section-head-note">
+            Каждый этап закрепляется документально: вы заранее видите объём работ, сроки и согласуете смету до начала ремонта.
+          </p>
+        </div>
+
+        <div class="protocol-tabs">
+          <button type="button" class="proto-btn is-active" data-proto="1"><span>ЭТАП 01</span><strong>Приёмка на пост</strong></button>
+          <button type="button" class="proto-btn" data-proto="2"><span>ЭТАП 02</span><strong>Дефектовка и смета</strong></button>
+          <button type="button" class="proto-btn" data-proto="3"><span>ЭТАП 03</span><strong>Работы по регламенту</strong></button>
+          <button type="button" class="proto-btn" data-proto="4"><span>ЭТАП 04</span><strong>Контроль и выдача</strong></button>
+        </div>
+
+        <div class="proto-panel" aria-live="polite">
+          <div>
+            <h3 id="proto-title">Приёмка и фиксация состояния</h3>
+            <p id="proto-desc">Принимаем автобус в согласованное окно без очереди. Фиксируем пробег, комплектацию, симптомы со слов водителя и закрепляем пост.</p>
+          </div>
+          <div class="proto-doc">
+            <div class="proto-doc-head">
+              <span id="proto-doc-head">АКТ ПРИЁМКИ // № 01</span>
+              <span>LS SERVICE</span>
+            </div>
+            <div id="proto-doc-rows" style="display:grid;gap:10px;">
+              <div class="proto-doc-row"><span>Статус</span><strong>Пост закреплён</strong></div>
+              <div class="proto-doc-row"><span>Осмотр кузова и салона</span><strong>Выполнен</strong></div>
+              <div class="proto-doc-row"><span>Замечания водителя</span><strong>Внесены в карту</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="b2b-band" id="b2b">
+          <div>
+            <span class="overline">КОРПОРАТИВНЫМ КЛИЕНТАМ · B2B</span>
+            <h3>Единый сервис для <em>автопарков</em> СПб и Кингисеппа.</h3>
+            <p>Берём на регулярное сопровождение парки от 3 единиц: закрепляем график ТО, держим приоритетное окно при сходе машины с маршрута и закрываем бухгалтерию по ЭДО.</p>
+            <div class="b2b-pills">
+              <span>Договор с юрлицами</span>
+              <span>ЭДО и безнал</span>
+              <span>СПб + Кингисепп / Усть-Луга</span>
+              <span>История по каждому борту</span>
+            </div>
+            <div style="margin-top:26px;">
+              <button type="button" class="btn btn-red" data-open-booking data-booking-mode="fleet" data-booking-context="Договор на обслуживание автопарка (B2B)">
+                Запросить условия для парка →
+              </button>
+            </div>
+          </div>
+          <div class="b2b-photo">
+            <img src="../../assets/real-black-fleet.jpg" alt="Корпоративный автопарк на обслуживании LS service">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: DARK CINEMA — 2 CITIES & FAQ -->
+    <section class="section-night" id="locations" aria-labelledby="loc-heading">
+      <div class="shell">
+        <div class="section-head-split">
+          <div>
+            <span class="overline">05 // ДВА ГОРОДА И ОТВЕТЫ НА ВОПРОСЫ</span>
+            <h2 class="editorial-h2" id="loc-heading">Санкт-Петербург<br><em>и Кингисепп.</em></h2>
+          </div>
+          <p class="section-head-note">
+            Переключайте площадку в шапке или прямо здесь, чтобы посмотреть контакты и оставить заявку в нужный филиал.
+          </p>
+        </div>
+
+        <div class="loc-faq-grid">
+          <div class="loc-card">
+            <div class="loc-city-tabs" role="tablist">
+              <button type="button" class="loc-city-btn" data-loc-city="spb">Санкт-Петербург</button>
+              <button type="button" class="loc-city-btn is-active" data-loc-city="kng">Кингисепп</button>
+            </div>
+            <div class="loc-details">
+              <div>
+                <span>Площадка</span>
+                <strong id="loc-addr">Ленинградская область, г. Кингисепп (точный заезд уточнит мастер)</strong>
+              </div>
+              <div>
+                <span>Зона обслуживания</span>
+                <strong id="loc-area">Кингисепп, порт Усть-Луга, Кингисеппский район</strong>
+              </div>
+              <div>
+                <span>Телефон приёмки</span>
+                <strong><a href="tel:+78123290329">+7 (812) 329-0-329</a></strong>
+              </div>
+              <div>
+                <span>Режим работы</span>
+                <strong id="loc-hours">Ежедневно, 08:00–21:00</strong>
+              </div>
+              <div>
+                <span>Особенности</span>
+                <strong id="loc-note" style="font-size:14px;color:var(--muted-dark);font-weight:400;">Обслуживание и ремонт автобусов и вахтового парка без перегона техники в СПб.</strong>
+              </div>
+            </div>
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn btn-red" data-open-booking data-booking-context="Запись на площадку (Кингисепп)">Записаться в бокс →</button>
+              <a href="../" class="btn btn-ghost-dark">
+                Открыть страницу СПб
+              </a>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Что нужно подготовить для записи в сервис?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel"><div class="faq-panel-inner">Достаточно назвать марку, модель, примерный пробег и задачу. Если есть VIN или коды ошибок на панели — мастер заранее подготовит нужный пост и диагностику.</div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Когда будет понятна точная стоимость и сроки?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel"><div class="faq-panel-inner">По плановому ТО ориентир называем сразу по заявке. По сложным неисправностям делаем дефектовку, присылаем список работ и фиксируем смету до начала ремонта.</div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Можно ли обслуживаться сразу в СПб и Кингисеппе по одному договору?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel"><div class="faq-panel-inner">Да, корпоративные клиенты могут обслуживать технику на обеих площадках по единому договору с ООО «ЛС‑Сервис» и общей историей по бортам.</div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Как обстоят дела с запчастями — можно со своими?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel"><div class="faq-panel-inner">Работаем и с собственными расходниками/складом, и с запчастями заказчика — условия заранее согласуются в заказ-наряде.</div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Можно ли приехать срочно при сходе с линии?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel"><div class="faq-panel-inner">Позвоните напрямую на приёмку +7 (812) 329-0-329 — подскажем ближайшее свободное окно и подготовим пост к вашему заезду.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EPILOGUE -->
+    <section class="epilogue">
+      <div class="shell">
+        <span class="overline">LS SERVICE · ЕДИНЫЙ СТАНДАРТ С LSBUS</span>
+        <h2>Техника нужна на линии? <em>Забронируйте пост.</em></h2>
+        <p>Перезвоним в рабочее время, уточним задачу по вашему автобусу и закрепим удобное окно въезда в Санкт-Петербурге или Кингисеппе.</p>
+        <div class="epilogue-actions">
+          <button type="button" class="btn btn-red" data-open-booking data-booking-mode="single">Записаться в бокс →</button>
+          <button type="button" class="btn btn-ghost-dark" data-open-booking data-booking-mode="fleet">Заявка для автопарка</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cinema-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-mark">
+            <span class="brand-square" aria-hidden="true">LS</span>
+            <span class="brand-wording">
+              <strong>LS SERVICE</strong>
+              <span>ООО «ЛС‑Сервис»</span>
+            </span>
+          </a>
+          <p style="margin-top:14px;font-size:13px;color:var(--muted-dark);max-width:34ch;">
+            Профильное техническое обслуживание, диагностика и ремонт автобусов и коммерческого транспорта в Санкт-Петербурге и Кингисеппе.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-title">Разделы</h4>
+          <ul class="footer-list">
+            <li><a href="#configurator">Конфигуратор визита</a></li>
+            <li><a href="#showroom">Услуги и диагностика</a></li>
+            <li><a href="#protocol">Как проходит визит</a></li>
+            <li><a href="#b2b">Для автопарков (B2B)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Города и группа LS</h4>
+          <ul class="footer-list">
+            <li><a href="../">Санкт-Петербург (Ленинградское ш., 99)</a></li>
+            <li><a href="./">Кингисепп (район Усть-Луги)</a></li>
+            <li><a href="https://lsbus.spb.ru/" target="_blank" rel="noopener noreferrer">LSBUS — аренда автобусов ↗</a></li>
+            <li><a href="../../">Светлая инженерная версия →</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Контакты и реквизиты</h4>
+          <ul class="footer-list">
+            <li><a href="tel:+78123290329">+7 (812) 329-0-329</a></li>
+            <li>Ежедневно 08:00–21:00</li>
+            <li>ИНН 7838131325 · ОГРН 1257800049891</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ООО «ЛС‑Сервис» · Санкт-Петербург и Кингисепп</span>
+        <a href="#top" class="underlined">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Booking Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="booking-drawer" id="booking-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="overline" style="color:var(--muted);">LS SERVICE // КИНГИСЕПП</span>
+        <h2 id="drawer-title">Запись в сервис</h2>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-mode-row">
+        <button type="button" class="drawer-mode-btn is-active" data-drawer-mode="single">Один автобус</button>
+        <button type="button" class="drawer-mode-btn" data-drawer-mode="fleet">Автопарк (B2B)</button>
+      </div>
+      <div class="drawer-context" id="drawer-context">
+        <strong>Выбрано:</strong> <span id="drawer-context-text"></span>
+      </div>
+      <form class="booking-form" id="booking-form" novalidate>
+        <div class="field">
+          <label for="f-model">Марка и модель техники *</label>
+          <input type="text" id="f-model" required placeholder="Например: Yutong 6128, Higer V12 PRO, Sprinter">
+        </div>
+        <div id="drawer-single-fields" class="field-row-2">
+          <div class="field">
+            <label for="f-mileage">Пробег</label>
+            <input type="text" id="f-mileage" placeholder="120 000 км">
+          </div>
+          <div class="field">
+            <label for="f-date">Желаемая дата</label>
+            <input type="date" id="f-date">
+          </div>
+        </div>
+        <div id="drawer-fleet-fields" class="field" style="display:none;">
+          <label for="f-fleet">Количество машин в парке</label>
+          <input type="number" id="f-fleet" min="2" max="200" placeholder="8">
+        </div>
+        <div class="field">
+          <label for="f-task">Задача или симптомы</label>
+          <textarea id="f-task" rows="3" placeholder="Плановое ТО, ошибка на панели или пожелания по окну въезда"></textarea>
+        </div>
+        <div class="field-row-2">
+          <div class="field">
+            <label for="f-name">Контактное лицо *</label>
+            <input type="text" id="f-name" required placeholder="Имя">
+          </div>
+          <div class="field">
+            <label for="f-phone">Телефон *</label>
+            <input type="tel" id="f-phone" required placeholder="+7 (999) 000-00-00">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-red btn-full">Отправить заявку →</button>
+        <p class="form-note">Демонстрационная версия: заявка формируется локально с пометкой филиала (Кингисепп).</p>
+      </form>
+      <div class="drawer-success" id="drawer-success">
+        <span class="overline" style="color:var(--red);">ЗАЯВКА СФОРМИРОВАНА</span>
+        <h3 id="ticket-id">LSS-0000</h3>
+        <p id="ticket-summary" style="font-size:14px;line-height:1.6;margin-bottom:22px;"></p>
+        <div style="display:grid;gap:10px;">
+          <button type="button" class="btn btn-red btn-full" id="close-after-success">Готово</button>
+          <button type="button" class="btn btn-ghost-light btn-full" id="new-booking-btn">Оформить ещё одну</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Sticky Action Dock -->
+  <div class="mobile-dock" aria-label="Быстрые действия">
+    <a href="tel:+78123290329">Позвонить</a>
+    <button type="button" data-open-booking data-booking-mode="single">Записаться в бокс →</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../cinema-service.js" defer></script>
+</body>
+</html>
