@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>LS Service · Два варианта сайта</title>
+<link rel="stylesheet" href="../garage.css">
+<link rel="icon" href="../media/logo.png">
+<style>
+body{background:#eff3f9;color:var(--ink)}main{padding:6vh 0}
+.logo{margin-bottom:6vh}h1{font-size:clamp(38px,4.7vw,80px)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:5vh 0}
+article{background:var(--paper);color:var(--ink);border-radius:8px;overflow:hidden}
+article img{aspect-ratio:2.26;object-position:50% 56%}
+article>div{padding:clamp(18px,2.2vw,38px)}article h2{font-size:clamp(28px,2.6vw,48px)}
+article p{margin:14px 0 24px;color:var(--muted)}article .actions{gap:10px}
+article .btn{flex:1;padding:12px 10px;min-height:48px;white-space:nowrap}
+article .btn:last-child{background:transparent;color:var(--ink);border:1px solid #92999f}
+article .btn:last-child:hover{background:#e2e4e3}
+aside{color:var(--muted);font-size:14px}
+@media(max-width:830px){.compare{grid-template-columns:1fr}main{padding:30px 0}.logo{margin-bottom:32px}}
+@media(max-width:450px){article .btn{font-size:13px;padding:10px 6px}}
+</style></head>
+<body><main class="wrap"><img class="logo" src="../media/logo.png" alt="LS Service">
+<h1>Два варианта сайта<span>.</span></h1>
+<div class="compare">
+<article><a href="../" aria-label="Новый вариант, Санкт-Петербург"><img style="object-fit:contain;background:#f8fafd;padding:12px" src="../media/coach.png" alt="Устройство автобуса"></a>
+<div><h2>Новый вариант</h2><p>Схема автобуса с активными узлами, подбор работ по симптомам и план визита.</p>
+<div class="actions"><a class="btn" href="../">Санкт-Петербург</a><a class="btn" href="../kingisepp/">Кингисепп</a></div></div></article>
+<article><a href="../../" aria-label="Прежний вариант, Санкт-Петербург"><img src="../media/real-fleet-lineup.jpg" alt="Парк LSBUS"></a>
+<div><h2>Прежний вариант</h2><p>Светлое оформление, характеристики станции и подробный план визита.</p>
+<div class="actions"><a class="btn" href="../../">Санкт-Петербург</a><a class="btn" href="../../kingisepp/">Кингисепп</a></div></div></article>
+</div><aside>Обе версии демонстрационные. Заявки мастерам не отправляются.</aside></main></body></html>
