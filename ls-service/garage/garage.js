@@ -117,12 +117,16 @@ field('date').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toIS
 function update(){
   const job=field('job').selectedOptions[0].textContent;
   q('.recap').textContent=body.dataset.city+' · '+(fleet?'Автопарк':field('vehicle').value)+' · '+job;
+  const scope=getScope(field('job').value);
+  q('.scope').textContent=scope.length?'Предварительный состав работ · '+scope.join(', '):'';
+  q('.scope').hidden=!scope.length;
   const checks=all('[name=check]:checked',plan).map(e=>e.value);
   if(checks.length)q('.recap').textContent+=' · '+checks.join(', ');
 }
 function setFleet(value){
   fleet=value;mark('[data-kind]',q(value?'[data-kind=fleet]':'[data-kind=one]'));
   q('[data-single]').hidden=value;q('[data-many]').hidden=!value;
+  q('[data-window]').hidden=!value;field('window').disabled=!value;
   field('km').disabled=value;field('size').disabled=!value;
   field('vehicle').parentElement.hidden=value;
   field('vehicle').disabled=value;field('job').parentElement.classList.toggle('wide',value);
@@ -165,9 +169,10 @@ all('[data-book]').forEach(b=>b.onclick=()=>{
       field('vehicle').value=type.textContent;
     }
     field(forFleet?'size':'km').value=mileage.value;
+    all('[name=check]',plan).forEach((check,i)=>check.checked=extraButtons[i].getAttribute('aria-pressed')==='true');
     job=forFleet?'fleet':field('job').value;
   }
-  const selected=q('.line[open] [data-book]');
+  const selected=q('.lines .line[open] [data-book]');
   if(job&&job!=='fleet')field('job').value=job;
   else if(!job&&b.closest('.dock')&&selected&&q('#systems').getBoundingClientRect().top<innerHeight/2&&q('#systems').getBoundingClientRect().bottom>innerHeight/2)field('job').value=selected.dataset.book;
   setFleet(job==='fleet'||(!job&&fleet));
@@ -186,10 +191,12 @@ plan.onsubmit=e=>{
   e.preventDefault();
   const values=new FormData(plan);
   const rows=['LS Service · '+body.dataset.address,(fleet?'Автопарк':field('vehicle').value)+' · '+field('job').selectedOptions[0].textContent];
-  for(const [key,label] of Object.entries({model:'Техника',size:'Машин',km:'Пробег, км',date:'Желаемая дата',note:'Комментарий'})){
+  for(const [key,label] of Object.entries({model:'Техника',size:'Машин',km:'Пробег, км',date:'Желаемая дата',window:'График между рейсами',note:'Комментарий'})){
     let value=String(values.get(key)||'').trim();
     if(value)rows.push(label+' — '+(key==='date'?value.split('-').reverse().join('.'):value));
   }
+  const scope=getScope(values.get('job'));
+  if(scope.length)rows.push('Предварительный состав работ — '+scope.join(', '));
   const checks=values.getAll('check');
   if(checks.length)rows.push('Проверить — '+checks.join(', '));
   q('pre',result).textContent=rows.join('\n');
@@ -202,3 +209,124 @@ q('#copy').onclick=async e=>{
   catch{const range=document.createRange();range.selectNodeContents(pre);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);btn.textContent='Выделено для копирования'}
 };
 q('#edit').onclick=()=>{edit();field('job').focus()};
+// The cutouts use the same fixed scale in each plane. Progress is reversible.
+function installEngine(){
+  const track=q('.story');
+  if(!track)return;
+  const station=q('.sequence',track), plate=q('.plate',track);
+  const buttons=all('[data-stage]',plate), hotspots=all('.node',plate);
+  const shell=q('#shell'), power=q('#power'), exploded=q('#pieces'), detail=q('.parts-link',plate);
+  const pieces=all('[data-piece]',plate);
+  const unit=t=>Math.max(0,Math.min(1,t));
+  const ease=t=>unit(t)**2*(3-2*unit(t));
+  let last=-1, frame,travel=0,stickyTop=0;
+  const offset=()=>track.getBoundingClientRect().top+window.scrollY-stickyTop;
+  function paint(value){
+    const t=unit(value);
+    if(t===last)return;
+    last=t;
+    const extract=ease(t/.21), zoom=ease((t-.18)/.255);
+    const reveal=ease((t-.45)/.112);
+    shell.setAttribute('transform','translate(0 '+(70*extract)+') scale('+(1-.16*extract-.16*zoom)+')');
+    shell.setAttribute('opacity',1-ease((t-.15)/.19));
+    power.setAttribute('transform','translate('+(1268+31*extract-531*zoom)+' '+(779+24*extract-291*zoom)+') scale('+(1+1.38*zoom)+') translate(-1268 -779)');
+    power.setAttribute('opacity',1-reveal);
+    exploded.setAttribute('opacity',reveal);
+    if(reveal>0){
+      const cover=1-ease((t-.51)/.4), head=1-ease((t-.55)/.39);
+      for(const part of pieces){
+        const id=part.dataset.piece;
+        let x=0,y=0;
+        if(id==='block')y=-166*(1-ease((t-.57)/.39));
+        if(id==='turbo'){x=-250*(1-ease((t-.56)/.38));y=68*head}
+        if(id==='cap')y=234*cover;
+        if(id==='head')y=188*head;
+        if(id.startsWith('rod'))y=176*(1-ease((t-.578-Number(id[3])*.02)/.30));
+        part.setAttribute('transform','translate('+x+' '+y+')');
+      }
+    }
+    for(const node of hotspots)node.hidden=t>.065;
+    detail.hidden=t<.36;
+    const focus=t<.245?0:t<.735?1:2;
+    mark('[data-stage]',buttons[focus]);
+    q('.stages',plate).style.setProperty('--progress',((1+2*t)*100/3)+'%');
+  }
+  function draw(){
+    frame=0;
+    if(travel)paint((stickyTop-track.getBoundingClientRect().top)/travel);
+  }
+  function requestDraw(){if(!frame)frame=requestAnimationFrame(draw)}
+  function measure(){
+    const mobile=matchMedia('(max-width:740px)').matches;
+    const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head'));
+    const crop=Math.max(0,station.offsetHeight+top-innerHeight);
+    const gap=plate.getBoundingClientRect().top-station.getBoundingClientRect().top;
+    const pin=mobile?Math.max(0,gap-Math.max(18,(innerHeight-top-plate.offsetHeight)*.28)):Math.min(crop,Math.max(0,gap-16));
+    const allow=!reduced.matches&&plate.offsetHeight+top<innerHeight-8;
+    travel=allow?Math.round(Math.min(820,Math.max(390,innerHeight*.79))):0;
+    stickyTop=top-Math.max(0,pin);
+    station.style.top=stickyTop+'px';
+    track.style.height=travel?(station.offsetHeight+travel)+'px':'';
+    if(!travel)paint(0);
+    else draw();
+  }
+  buttons.forEach(btn=>btn.onclick=()=>{
+    const dest=Number(btn.dataset.stage);
+    if(!travel){paint(dest);return}
+    const end=dest===0?window.scrollY+track.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head')):offset()+dest*travel;
+    window.scrollTo({top:end,behavior:'smooth'});
+  });
+  const observer=new ResizeObserver(measure);
+  observer.observe(station);
+  reduced.addEventListener('change',measure);
+  addEventListener('scroll',requestDraw,{passive:true});
+  addEventListener('resize',measure);
+  addEventListener('load',measure);
+  measure();
+}
+installEngine();
+const flip=q('[data-next-photo]');
+if(flip)flip.onclick=()=>{
+  const photo=q('.gate img');
+  const inside=photo.src.includes('bays');
+  photo.src=new URL('real-kingisepp-'+(inside?'pits':'bays')+'.jpg',photo.src).href;
+  photo.alt=inside?'Смотровые ямы в Кингисеппе':'Въезд на три поста LS Service в Кингисеппе';
+  flip.textContent=inside?'Въезд на станцию':'Внутри бокса';
+  flash(photo);
+};
+const extraButtons=all('[data-extra-work]');
+function getScope(job){
+  const found=catalog.find(c=>c[0]===job);
+  return found?found[5].split('|'):[];
+}
+function dossier(){
+  if(!planner)return;
+  const job=q('[data-job][aria-pressed=true]').dataset.job;
+  const name=catalog.find(c=>c[0]===job)[1];
+  const type=q('[data-vehicle][aria-pressed=true]');
+  const extra=extraButtons.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
+  const number=mileage.value&&mileage.validity.valid?Number(mileage.value).toLocaleString('ru-RU'):'';
+  q('[data-machine]').textContent=type.dataset.label;
+  q('[data-measure]').textContent=forFleet?(number?'Машин в парке · '+number:'Количество машин не указано'):(number?'Пробег · '+number+' км':'Пробег не указан');
+  q('[data-task]').textContent=name;
+  q('[data-checks]').replaceChildren(...getScope(job).map(item=>{
+    const li=document.createElement('li');li.textContent=item;return li;
+  }));
+  const bonus=q('[data-extra]');
+  bonus.hidden=!extra.length;
+  bonus.textContent='Дополнительно · '+extra.join(', ');
+}
+if(planner){
+  extraButtons.forEach(btn=>btn.onclick=()=>btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true')));
+  planner.addEventListener('click',dossier);
+  mileage.addEventListener('input',dossier);
+  dossier();
+}
+all('[data-example]').forEach((btn,i)=>btn.onclick=()=>{
+  mark('[data-example]',btn);
+  all('.example').forEach((article,n)=>{article.hidden=i!==n;if(i===n)flash(article)});
+});
+all('main .wrap.section').forEach((section,i)=>{
+  const label=q('.tag',section);
+  if(label)label.dataset.n=String(i+1).padStart(2,'0');
+});
