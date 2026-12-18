@@ -2365,3 +2365,23 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
     display: none;
   }
 }
+
+/* Станция в Парголово */
+.tire-layout {display:grid;grid-template-columns: minmax(240px, 32%) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,100px)}
+.tire-layout img {width:100%;height:clamp(340px,34vw,480px);object-fit:cover;object-position:center 42%;border-radius:12px}
+.tire-layout h2 {margin:14px 0;overflow-wrap:anywhere;font-size:clamp(28px,3.8vw,60px)}
+.tire-layout p {max-width:54ch;line-height:1.55;margin-bottom:16px;color:var(--navy)}
+.tire-layout .btn {white-space:normal}
+#maintenance-choice:not([hidden]) {display:grid;gap:8px;margin-top:18px;font-weight:700;color:var(--navy);font-size:14px}
+#maintenance-type {width:100%;padding:12px;background:white;border:1px solid #c8d3e2;border-radius:6px;color:var(--navy);font:inherit;font-size:16px}
+.spec-row:nth-child(2) dd {max-width:34ch;line-height:1.4}
+@media(max-width:760px){
+  .spec-rows .spec-row:nth-child(2) {grid-column:1/-1}
+  .spec-row:nth-child(2) dd {max-width:none}
+  .tire-layout {grid-template-columns:1fr}
+  .tire-layout img {height:300px;object-position:center 38%}
+}
+@media(max-width:380px){
+  .info-card,.subpage-hero .container > *,.subpage-hero .container > * > * {min-width:0;overflow-wrap:anywhere}
+  .info-card .btn,.subpage-hero-actions .btn {max-width:100%;white-space:normal;height:auto;text-align:center}
+}

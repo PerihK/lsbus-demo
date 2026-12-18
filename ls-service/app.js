@@ -226,10 +226,15 @@
   const fleetInput = document.getElementById('vcfg-fleet-size');
   const fleetOut = document.getElementById('vcfg-fleet-out');
 
-  function getReglamentByMileage(km) {
-    if (km >= 120000 && km % 120000 === 0) return { tag: 'ТО-3', bonus: 2.0, note: 'Большое агрегатное ТО (КПП, мост, клапаны)' };
-    if (km >= 60000 && km % 60000 === 0) return { tag: 'ТО-2', bonus: 1.0, note: 'Расширенный регламент + осушитель и диагностика' };
-    return { tag: 'ТО-1', bonus: 0, note: 'Базовое обслуживание масел, фильтров и ходовой' };
+  const maintenanceType = document.getElementById('maintenance-type');
+  const maintenanceChoice = document.getElementById('maintenance-choice');
+  if (maintenanceType) maintenanceType.addEventListener('change', () => renderVisitDossier());
+
+  function selectedMaintenance() {
+    if (vcfg.task !== 'to') return { tag: 'Пробег', bonus: 0 };
+    return maintenanceType?.value === '1'
+      ? { tag: 'ТО-1', bonus: 0, note: '10–15 тыс. км' }
+      : { tag: 'ТО-2', bonus: 1, note: '15–20 тыс. км' };
   }
 
   function formatKm(n) {
@@ -245,8 +250,9 @@
     if (mileageWrap) mileageWrap.style.display = isFleet ? 'none' : '';
     if (fleetWrap) fleetWrap.style.display = isFleet ? '' : 'none';
 
-    const reg = getReglamentByMileage(vcfg.mileage);
-    if (mileageOut) mileageOut.textContent = `${formatKm(vcfg.mileage)} км · ${reg.tag}`;
+    const reg = selectedMaintenance();
+    if (maintenanceChoice) maintenanceChoice.hidden = vcfg.task !== 'to';
+    if (mileageOut) mileageOut.textContent = `${formatKm(vcfg.mileage)} км`;
     const windowsPerWeek = Math.max(1, Math.round(vcfg.fleetSize / 4));
     if (fleetOut) fleetOut.textContent = `${vcfg.fleetSize} ед. · ${windowsPerWeek} окна / нед`;
 
@@ -263,7 +269,7 @@
     if (vcfgSummaryEl) {
       vcfgSummaryEl.textContent = isFleet
         ? `${t.summary} Под ваш парк (${vcfg.fleetSize} ед.) выделим ориентировочно ${windowsPerWeek} плановых окна в неделю.`
-        : `${t.summary} Рекомендация по пробегу: ${reg.note}.`;
+        : reg.note ? `${t.summary} ${reg.tag} · ${reg.note}.` : t.summary;
     }
 
     const totalOps = t.prep.length + vcfg.addons.size;
@@ -342,8 +348,8 @@
         brand: isFleet ? `${v.prefill} (${vcfg.fleetSize} ед.)` : v.prefill,
         mileage: isFleet ? '' : `${formatKm(vcfg.mileage)} км`,
         fleetCount: isFleet ? vcfg.fleetSize : undefined,
-        context: `${t.title} · ${v.label} (${u.mode})`,
-        taskPrefill: `Спецификация ${v.code}/${t.code}: ${t.title}. Режим: ${u.mode}.${addonsStr}`
+        context: `${!isFleet && vcfg.task === 'to' ? selectedMaintenance().tag : t.title} · ${v.label} (${u.mode})`,
+        taskPrefill: `Спецификация ${v.code}/${t.code}: ${!isFleet && vcfg.task === 'to' ? selectedMaintenance().tag : t.title}. Режим: ${u.mode}.${addonsStr}`
       });
     });
   }
@@ -358,9 +364,9 @@
       code: '01 / ПЛАНОВОЕ ТО',
       sla: 'Срок на посту: от 2 часов',
       title: 'Плановое ТО и регламент',
-      desc: 'Регламентное обслуживание ТО-1, ТО-2, ТО-3 и сезонная подготовка с учётом реального пробега и режима городских/междугородних маршрутов.',
-      img: 'assets/real-spb-duo.jpg',
-      tags: ['ТО-1 (15–20 тыс.)', 'ТО-2 (45–60 тыс.)', 'ТО-3 (120 тыс.+)', 'Карта 48 точек', 'Ведение VIN'],
+      desc: 'Регламентное обслуживание ТО-1, ТО-2 и сезонная подготовка с учётом реального пробега и режима городских/междугородних маршрутов.',
+      img: 'assets/ls-0523.jpg',
+      tags: ['ТО-1 · 10–15 тыс. км', 'ТО-2 · 15–20 тыс. км', 'Карта 48 точек', 'Ведение VIN'],
       checks: [
         'Замена моторного масла, фильтров ДВС, топливных и воздушных элементов',
         'Шприцевание узлов, проверка приводных ремней, роликов и жидкостей',
@@ -374,7 +380,7 @@
       title: 'Компьютерная диагностика систем',
       desc: 'Точная локализация ошибок на приборной панели, потери мощности, аварийного режима КПП и сбоев пневмоподвески без «гадания» и лишних замен.',
       img: 'assets/real-yutong-side.jpg',
-      tags: ['Weichai / Cummins', 'WABCO EBS / ECAS', 'Knorr-Bremse', 'ZF', 'CAN / SAE J1939'],
+      tags: ['Weichai / Cummins', 'WABCO EBS / ECAS', 'CAN / SAE J1939'],
       checks: [
         'Чтение и расшифровка активных и архивных кодов ECU, EBS, ABS, ECAS и КПП',
         'Проверка жгутов 24V, датчиков и CAN-шины под реальной нагрузкой',
@@ -466,6 +472,7 @@
     symptomChips.forEach(c => c.classList.toggle('is-active', c.dataset.serviceJump === key));
 
     swapImage(svcImg, data.img);
+    if (svcImg) svcImg.alt = data.title;
     if (svcCode) svcCode.textContent = data.code;
     if (svcSlaBadge) svcSlaBadge.textContent = data.sla;
     if (svcTitle) svcTitle.textContent = data.title;
@@ -909,7 +916,7 @@
           });
           const data = await resp.json().catch(() => ({}));
           if (!resp.ok || !data.ok) {
-            throw new Error(data.error || 'Не удалось отправить заявку. Позвоните по номеру +7 (812) 329-0-329.');
+            throw new Error(data.error || 'Не удалось отправить заявку. Позвоните по номеру ' + (activeCity === 'Кингисепп' ? '+7 (964) 329-03-29.' : '+7 (963) 329-03-29.'));
           }
           ticket = data.ticket_id || ticket;
           trackServiceGoal('service_booking_success');
